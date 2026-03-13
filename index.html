@@ -1,0 +1,3761 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Change Management Solution Builder</title>
+    <style>
+      :root {
+        --cuny-blue: #0033a1;
+        --cuny-blue-dark: #011d49;
+        --taxi-yellow: #ffb71b;
+        --accent-blue: #1f5cff;
+        --accent-cyan: #00afeb;
+        --accent-sky: #a3c9ff;
+        --accent-soft: #f6faff;
+        --neutral-100: #f7f4eb;
+        --neutral-150: #fbfcfe;
+        --neutral-200: #d8d7d6;
+        --neutral-250: #d6e1ec;
+        --neutral-300: #c8ced6;
+        --neutral-500: #76777a;
+        --neutral-700: #383838;
+        --neutral-900: #011d49;
+        --success: #235f3f;
+        --warning: #8d5a00;
+        --danger: #b42318;
+        --white: #ffffff;
+        --shadow: 0 10px 24px rgba(1, 29, 73, 0.08);
+        --shadow-soft: 0 8px 18px rgba(0, 51, 161, 0.05);
+        --radius: 14px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: "IBM Plex Sans", "Avenir Next", "Helvetica Neue", sans-serif;
+        color: var(--neutral-900);
+        background:
+          radial-gradient(circle at top right, rgba(163, 201, 255, 0.24), transparent 24%),
+          linear-gradient(180deg, #ffffff 0%, #f7fbff 14%, #ffffff 38%);
+        line-height: 1.5;
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+
+      .app-shell {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 2rem 1.2rem 3rem;
+      }
+
+      .app-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-bottom: 1.2rem;
+      }
+
+      .header-copy {
+        flex: 1 1 620px;
+        min-width: 0;
+      }
+
+      .eyebrow-wrap {
+        display: flex;
+        align-items: center;
+        gap: 0.72rem;
+      }
+
+      .logo-home-btn {
+        border: 0;
+        background: transparent;
+        padding: 0;
+        margin: 0;
+        line-height: 0;
+        border-radius: 8px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .logo-home-btn:hover {
+        cursor: pointer;
+      }
+
+      .logo-home-btn:focus-visible,
+      .tab-btn:focus-visible,
+      .primary-btn:focus-visible,
+      .secondary-btn:focus-visible,
+      .copy-btn:focus-visible,
+      input:focus,
+      select:focus,
+      textarea:focus,
+      summary:focus-visible {
+        outline: 3px solid color-mix(in srgb, var(--accent-blue) 40%, transparent);
+        outline-offset: 2px;
+      }
+
+      .header-logo {
+        width: clamp(48px, 4.6vw, 60px);
+        height: auto;
+        display: block;
+      }
+
+      .eyebrow {
+        margin: 0;
+      }
+
+      .eyebrow-main {
+        display: block;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-weight: 700;
+        color: var(--cuny-blue);
+        font-size: 0.78rem;
+      }
+
+      .eyebrow-subtitle {
+        display: block;
+        margin-top: 0.18rem;
+        font-size: 0.76rem;
+        letter-spacing: 0.01em;
+        font-weight: 500;
+        color: #5b6f87;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        margin: 0;
+      }
+
+      h1 {
+        margin-top: 0.35rem;
+        font-size: clamp(1.72rem, 2.65vw, 2.35rem);
+        line-height: 1.18;
+      }
+
+      .app-description {
+        margin: 0.52rem 0 0;
+        max-width: 980px;
+        color: #2d4967;
+        font-size: 0.95rem;
+        line-height: 1.42;
+      }
+
+      .app-description strong {
+        color: #1e3f64;
+      }
+
+      .scope-toggle {
+        background: var(--white);
+        border: 1px solid var(--neutral-200);
+        border-radius: var(--radius);
+        padding: 0.75rem 0.95rem;
+        display: grid;
+        gap: 0.55rem;
+        min-width: min(100%, 420px);
+        box-shadow: var(--shadow);
+      }
+
+      .toggle-label {
+        font-weight: 600;
+        color: var(--neutral-700);
+        text-align: center;
+      }
+
+      .scope-options {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.8rem;
+        align-items: start;
+        justify-items: center;
+      }
+
+      .scope-option {
+        display: grid;
+        justify-items: center;
+        align-content: start;
+        gap: 0.3rem;
+        margin: 0;
+        min-width: 0;
+        color: var(--neutral-700);
+        font-weight: 600;
+        cursor: pointer;
+        text-align: center;
+      }
+
+      .scope-option input[type="radio"] {
+        width: 1.15rem;
+        height: 1.15rem;
+        margin: 0;
+      }
+
+      .scope-option span {
+        font-size: 0.91rem;
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+      }
+
+      .scope-guidance {
+        border-top: 1px solid #dbe5ef;
+        padding-top: 0.55rem;
+        display: grid;
+        gap: 0.45rem;
+      }
+
+      .scope-recommendation {
+        margin: 0;
+        font-size: 0.84rem;
+        line-height: 1.35;
+        border-radius: 10px;
+        padding: 0.45rem 0.55rem;
+        background: #f6f9fd;
+        border: 1px solid #d7e4f1;
+        color: #23476c;
+      }
+
+      .scope-recommendation.is-warning {
+        background: #fff6eb;
+        border-color: #f2c88f;
+        color: #7a3d00;
+      }
+
+      .scope-guidance-list {
+        margin: 0;
+        padding-left: 1rem;
+        display: grid;
+        gap: 0.22rem;
+        color: #355372;
+        font-size: 0.8rem;
+        line-height: 1.35;
+      }
+
+      .scope-guidance-list strong {
+        color: #173a61;
+      }
+
+      .tab-nav {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.65rem;
+        margin: 0 0 1.2rem;
+      }
+
+      .tab-btn {
+        border: 1px solid var(--neutral-200);
+        border-radius: 999px;
+        background: var(--white);
+        color: var(--neutral-700);
+        font-weight: 600;
+        padding: 0.55rem 1rem;
+        cursor: pointer;
+        width: 100%;
+        min-width: 0;
+        text-align: center;
+        white-space: nowrap;
+      }
+
+      .tab-btn.active {
+        background: var(--cuny-blue);
+        border-color: var(--cuny-blue);
+        color: var(--white);
+      }
+
+      .tab-panel {
+        display: none;
+        background: var(--white);
+        border: 1px solid var(--neutral-200);
+        border-radius: var(--radius);
+        padding: 1.2rem;
+        box-shadow: var(--shadow);
+      }
+
+      .tab-panel.active {
+        display: block;
+      }
+
+      .ai-assist-box {
+        margin: 0 0 0.95rem;
+        border: 1px solid #cfe0ef;
+        border-radius: 12px;
+        padding: 0.85rem;
+        background: linear-gradient(180deg, #fbfdff 0%, #f4f9ff 100%);
+      }
+
+      .intake-helper-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+      }
+
+      .intake-helper-card {
+        border: 1px solid #d8e4ef;
+        border-radius: 10px;
+        background: #ffffff;
+        padding: 0.75rem;
+        display: grid;
+        align-content: start;
+        gap: 0.48rem;
+      }
+
+      .helper-text {
+        color: #355372;
+        font-size: 0.82rem;
+        line-height: 1.36;
+        margin: 0;
+      }
+
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .intake-helper-status {
+        margin-top: 0.7rem;
+        min-height: 1.1rem;
+        font-size: 0.86rem;
+        color: #1b4a76;
+      }
+
+      .required-note {
+        margin: 0 0 0.6rem;
+        font-size: 0.84rem;
+        color: #375778;
+      }
+
+      .required-indicator {
+        color: var(--danger);
+        font-weight: 700;
+        display: inline-block;
+        line-height: 1;
+      }
+
+      .grid {
+        display: grid;
+        gap: 1rem;
+      }
+
+      .two-col {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .three-col {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      label,
+      legend {
+        font-weight: 600;
+        color: var(--neutral-700);
+      }
+
+      .field-label-text {
+        display: block;
+        line-height: 1.35;
+      }
+
+      label {
+        display: grid;
+        gap: 0.4rem;
+        margin-bottom: 1rem;
+      }
+
+      .field-example {
+        font-size: 0.84rem;
+        font-weight: 500;
+        color: #51657d;
+        margin-top: -0.05rem;
+      }
+
+      .field-error {
+        min-height: 1rem;
+        margin-top: -0.08rem;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--danger);
+        line-height: 1.25;
+      }
+
+      .field-error:empty {
+        min-height: 0;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        border: 1px solid #bcc8d7;
+        background: #fcfdff;
+        color: var(--neutral-900);
+        border-radius: 10px;
+        padding: 0.62rem 0.72rem;
+      }
+
+      textarea {
+        resize: vertical;
+        min-height: 120px;
+      }
+
+      input.field-invalid,
+      select.field-invalid,
+      textarea.field-invalid {
+        border-color: #d14343;
+        background: #fffafb;
+      }
+
+      .intake-section {
+        border: 1px solid var(--neutral-200);
+        border-radius: 12px;
+        margin-bottom: 0.95rem;
+        background: #fbfdff;
+        overflow: hidden;
+      }
+
+      .intake-section > summary {
+        list-style: none;
+        cursor: pointer;
+        font-weight: 700;
+        color: #193b5f;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.8rem;
+        min-height: 48px;
+        padding: 0.7rem 0.9rem;
+        background: #f5f9ff;
+      }
+
+      .intake-section > summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .intake-section > summary::after {
+        content: "+";
+        flex: 0 0 auto;
+        width: 1.5rem;
+        height: 1.5rem;
+        border-radius: 999px;
+        border: 1px solid #9eb8d3;
+        color: #1c4f81;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        line-height: 1;
+        font-weight: 700;
+      }
+
+      .intake-section[open] > summary::after {
+        content: "\2212";
+      }
+
+      .intake-section-body {
+        padding: 0.85rem 0.9rem 0.2rem;
+      }
+
+      .privacy-notice {
+        margin: 0.45rem 0 0.6rem;
+        border: 1px solid #cdddec;
+        border-radius: 12px;
+        background: #f8fbff;
+        padding: 0.72rem 0.82rem;
+      }
+
+      .privacy-head {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.62rem;
+      }
+
+      .info-icon {
+        width: 1.15rem;
+        height: 1.15rem;
+        border-radius: 999px;
+        border: 1px solid #9cb7d3;
+        color: #1f4b76;
+        font-size: 0.78rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        margin-top: 0.14rem;
+      }
+
+      .privacy-title {
+        margin: 0;
+        font-weight: 700;
+        color: #1a3f67;
+        font-size: 0.92rem;
+      }
+
+      .privacy-text {
+        margin: 0.22rem 0 0;
+        color: #2f4a68;
+        font-size: 0.88rem;
+        line-height: 1.38;
+      }
+
+      .privacy-learn-more {
+        margin-top: 0.42rem;
+      }
+
+      .privacy-learn-more > summary {
+        list-style: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.34rem;
+        cursor: pointer;
+        color: #0f4a7b;
+        font-weight: 600;
+        width: fit-content;
+      }
+
+      .privacy-learn-more > summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .privacy-learn-more > summary::before {
+        content: "\25B8";
+        font-size: 0.8rem;
+        line-height: 1;
+      }
+
+      .privacy-learn-more[open] > summary::before {
+        content: "\25BE";
+      }
+
+      .privacy-learn-more ul {
+        margin: 0.38rem 0 0;
+        padding-left: 1.1rem;
+        color: #2d4662;
+        font-size: 0.88rem;
+        line-height: 1.35;
+      }
+
+      .retention-status {
+        margin: 0 0 0.65rem;
+        min-height: 1.1rem;
+        color: #2f4a68;
+        font-size: 0.84rem;
+      }
+
+      .actions-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.7rem;
+      }
+
+      button {
+        border: 1px solid transparent;
+        border-radius: 10px;
+        padding: 0.62rem 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .primary-btn {
+        background: var(--cuny-blue);
+        color: var(--white);
+      }
+
+      .primary-btn:hover {
+        background: var(--cuny-blue-dark);
+      }
+
+      .secondary-btn,
+      .copy-btn {
+        background: #f7fbff;
+        color: var(--cuny-blue-dark);
+        border-color: #aac4de;
+      }
+
+      .primary-btn:disabled,
+      .primary-btn:disabled:hover,
+      .secondary-btn:disabled,
+      .secondary-btn:disabled:hover {
+        background: #8ea7c1;
+        border-color: #8ea7c1;
+        color: #ffffff;
+        cursor: not-allowed;
+        opacity: 0.82;
+      }
+
+      .followup-questions {
+        margin-top: 1rem;
+        padding: 1rem;
+        border-left: 5px solid var(--cuny-blue);
+        background: #f6faff;
+        border-radius: 10px;
+      }
+
+      .followup-questions.hidden {
+        display: none;
+      }
+
+      .followup-questions ul {
+        margin: 0.55rem 0 0;
+        padding-left: 1.15rem;
+        color: #1f3f61;
+      }
+
+      .generation-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 2000;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+        background: color-mix(in srgb, var(--neutral-900) 26%, transparent);
+        backdrop-filter: blur(2px);
+      }
+
+      .generation-loader.active {
+        display: flex;
+      }
+
+      .loader-card {
+        width: min(420px, 100%);
+        border: 1px solid color-mix(in srgb, var(--accent-sky) 55%, var(--neutral-200));
+        border-radius: 14px;
+        background: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
+        box-shadow: 0 16px 34px rgba(1, 29, 73, 0.18);
+        padding: 1rem 1.05rem 1.08rem;
+      }
+
+      .loader-card h3 {
+        margin: 0.28rem 0 0;
+        font-size: 1rem;
+        color: var(--neutral-900);
+      }
+
+      .loader-card p {
+        margin: 0.22rem 0 0.55rem;
+        font-size: 0.88rem;
+        color: #325374;
+      }
+
+      .loader-ring {
+        width: 2.05rem;
+        height: 2.05rem;
+        border-radius: 999px;
+        border: 3px solid color-mix(in srgb, var(--accent-sky) 55%, var(--neutral-200));
+        border-top-color: var(--cuny-blue);
+        animation: loader-spin 900ms linear infinite;
+      }
+
+      .loader-progress {
+        height: 0.46rem;
+        border-radius: 999px;
+        overflow: hidden;
+        background: color-mix(in srgb, var(--accent-sky) 40%, var(--neutral-200));
+      }
+
+      .loader-progress-fill {
+        display: block;
+        width: 0;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, var(--cuny-blue) 0%, var(--accent-blue) 55%, var(--accent-cyan) 100%);
+      }
+
+      .loader-progress-fill.animate {
+        animation: loader-progress-5s 5s linear forwards;
+      }
+
+      body.is-loading-package {
+        overflow: hidden;
+      }
+
+      @keyframes loader-spin {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes loader-progress-5s {
+        from {
+          width: 0;
+        }
+        to {
+          width: 100%;
+        }
+      }
+
+      .solution-header,
+      .dashboard-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.8rem;
+        margin-bottom: 0.8rem;
+      }
+
+      .solution-actions {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .solution-meta,
+      .dashboard-meta {
+        margin-bottom: 0.9rem;
+        color: #58718c;
+        font-size: 0.88rem;
+      }
+
+      .solution-disclaimer {
+        margin-bottom: 0.85rem;
+        padding: 0.7rem 0.8rem;
+        border: 1px solid var(--neutral-200);
+        border-left: 4px solid var(--cuny-blue);
+        border-radius: 10px;
+        background: #f8fbff;
+        font-size: 0.9rem;
+        line-height: 1.5;
+        color: #284b70;
+      }
+
+      .package-pdf-header,
+      .package-pdf-toc {
+        display: none;
+      }
+
+      .package-pdf-toc-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .toc-item {
+        margin: 0.2rem 0;
+      }
+
+      .toc-link {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        align-items: center;
+        gap: 0.45rem;
+        color: inherit;
+        text-decoration: none;
+        border-radius: 6px;
+      }
+
+      .toc-link:hover .toc-title {
+        text-decoration: underline;
+      }
+
+      .toc-link:focus-visible {
+        outline: 2px solid var(--cuny-blue);
+        outline-offset: 2px;
+      }
+
+      .toc-index {
+        min-width: 1.35rem;
+        color: #1a3f67;
+        font-weight: 700;
+      }
+
+      .toc-title {
+        min-width: 0;
+      }
+
+      .section-card,
+      .dashboard-card {
+        border: 1px solid #d5e2ef;
+        border-radius: 12px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(250, 253, 255, 0.98));
+        box-shadow: var(--shadow-soft);
+        overflow: hidden;
+        margin-bottom: 0.85rem;
+      }
+
+      .section-card::before,
+      .dashboard-card::before {
+        content: "";
+        display: block;
+        height: 4px;
+        background: var(--cuny-blue);
+      }
+
+      .accent-summary::before {
+        background: var(--accent-blue);
+      }
+
+      .accent-phase::before {
+        background: var(--cuny-blue);
+      }
+
+      .accent-people::before {
+        background: var(--accent-cyan);
+      }
+
+      .accent-comms::before {
+        background: var(--taxi-yellow);
+      }
+
+      .accent-risks::before {
+        background: #c89210;
+      }
+
+      .accent-next::before {
+        background: #688197;
+      }
+
+      .card-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.8rem 0.88rem 0.4rem;
+      }
+
+      .card-header h3 {
+        font-size: 1rem;
+        color: #203f61;
+      }
+
+      .card-header p {
+        width: 100%;
+        margin: -0.1rem 0 0;
+        color: #57708a;
+        font-size: 0.84rem;
+      }
+
+      .section-content {
+        margin: 0;
+        padding: 0.18rem 0.88rem 0.88rem;
+        white-space: pre-wrap;
+        word-break: break-word;
+        font-family: inherit;
+        color: #1e2e41;
+        line-height: 1.48;
+      }
+
+      .phase-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.7rem;
+        padding: 0.2rem 0.88rem 0.88rem;
+      }
+
+      .phase-card {
+        border: 1px solid #d7e4f1;
+        border-radius: 12px;
+        background: #ffffff;
+        padding: 0.72rem 0.76rem;
+        display: grid;
+        gap: 0.42rem;
+        min-height: 220px;
+      }
+
+      .phase-card h4 {
+        font-size: 0.95rem;
+        color: #183d68;
+      }
+
+      .phase-window {
+        display: inline-flex;
+        width: fit-content;
+        align-items: center;
+        gap: 0.3rem;
+        padding: 0.15rem 0.5rem;
+        border-radius: 999px;
+        background: #edf4ff;
+        color: #1e4f80;
+        font-size: 0.74rem;
+        font-weight: 700;
+      }
+
+      .phase-status {
+        display: inline-flex;
+        width: fit-content;
+        align-items: center;
+        gap: 0.24rem;
+        min-height: 1.34rem;
+        border-radius: 999px;
+        padding: 0.1rem 0.45rem;
+        font-size: 0.72rem;
+        font-weight: 700;
+      }
+
+      .phase-complete {
+        background: #eaf7ef;
+        border: 1px solid #bbdfc9;
+        color: var(--success);
+      }
+
+      .phase-progress {
+        background: #eaf3ff;
+        border: 1px solid #bfd7f1;
+        color: #1d568d;
+      }
+
+      .phase-upcoming {
+        background: #f1f5fa;
+        border: 1px solid #d2deec;
+        color: #455c74;
+      }
+
+      .phase-list,
+      .checklist-list,
+      .milestone-list,
+      .risk-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 0.4rem;
+      }
+
+      .phase-list li,
+      .checklist-list li,
+      .milestone-list li,
+      .risk-list li {
+        color: #1f334a;
+        font-size: 0.86rem;
+        line-height: 1.38;
+      }
+
+      .phase-list li::before,
+      .checklist-list li::before {
+        content: "\2713";
+        color: var(--cuny-blue);
+        font-weight: 700;
+        margin-right: 0.42rem;
+      }
+
+      .timeline-rail {
+        list-style: none;
+        margin: 0;
+        padding: 0.3rem 0.88rem 0.88rem;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.7rem;
+      }
+
+      .timeline-node {
+        border: 1px solid #d7e4f1;
+        border-radius: 12px;
+        background: #ffffff;
+        padding: 0.72rem 0.76rem;
+        display: grid;
+        gap: 0.42rem;
+      }
+
+      .timeline-title {
+        font-size: 0.92rem;
+        font-weight: 700;
+        color: #183d68;
+      }
+
+      .timeline-detail {
+        color: #4d6682;
+        font-size: 0.82rem;
+        min-height: 2.3em;
+      }
+
+      .timeline-date {
+        display: inline-block;
+        margin-top: 0.1rem;
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: #234a71;
+        background: #e8f1fb;
+        border-radius: 999px;
+        padding: 0.15rem 0.46rem;
+        width: fit-content;
+      }
+
+      .matrix-wrap {
+        padding: 0 0.88rem 0.88rem;
+        overflow-x: auto;
+      }
+
+      .tracker-table,
+      .status-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      .tracker-table {
+        min-width: 720px;
+      }
+
+      .status-table {
+        min-width: 0;
+        table-layout: fixed;
+      }
+
+      .tracker-table th,
+      .tracker-table td,
+      .status-table th,
+      .status-table td {
+        border-bottom: 1px solid #d9e4f0;
+        text-align: left;
+        padding: 0.58rem 0.45rem;
+        vertical-align: top;
+      }
+
+      .tracker-table th,
+      .status-table th {
+        background: #f4f9ff;
+        color: #22466e;
+        font-size: 0.84rem;
+      }
+
+      .tracker-table td,
+      .status-table td {
+        font-size: 0.9rem;
+        color: #20354d;
+      }
+
+      .status-table th,
+      .status-table td {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+
+      .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 0.65rem;
+        margin-bottom: 0.85rem;
+      }
+
+      .dashboard-metric {
+        border: 1px solid #ccdded;
+        border-radius: 12px;
+        background: #f7fbff;
+        padding: 0.7rem 0.75rem;
+      }
+
+      .dashboard-metric-label {
+        margin: 0;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #2d4967;
+      }
+
+      .dashboard-metric-value {
+        margin: 0.14rem 0 0;
+        font-size: 1.45rem;
+        font-weight: 700;
+        line-height: 1.1;
+        color: var(--cuny-blue);
+      }
+
+      .dashboard-metric-meta {
+        margin: 0.12rem 0 0;
+        font-size: 0.76rem;
+        color: #57708a;
+      }
+
+      .dashboard-panels {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+      }
+
+      .dashboard-card-wide {
+        grid-column: 1 / -1;
+      }
+
+      .dashboard-card-wide .matrix-wrap {
+        overflow-x: visible;
+      }
+
+      .dashboard-body {
+        padding: 0 0.88rem 0.88rem;
+      }
+
+      .progress-stack {
+        display: grid;
+        gap: 0.55rem;
+      }
+
+      .progress-row {
+        display: grid;
+        grid-template-columns: 146px 1fr auto;
+        align-items: center;
+        gap: 0.55rem;
+      }
+
+      .progress-label {
+        font-size: 0.82rem;
+        color: #24456b;
+      }
+
+      .progress-track {
+        height: 9px;
+        border-radius: 999px;
+        background: #dce8f4;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, var(--cuny-blue), var(--accent-cyan));
+      }
+
+      .progress-value {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: #24456b;
+      }
+
+      .milestone-list li,
+      .risk-list li {
+        border: 1px solid #d7e4f1;
+        border-radius: 10px;
+        background: #ffffff;
+        padding: 0.58rem 0.62rem;
+      }
+
+      .milestone-title,
+      .risk-title {
+        display: block;
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: #183d68;
+      }
+
+      .milestone-meta,
+      .risk-meta {
+        display: block;
+        margin-top: 0.14rem;
+        font-size: 0.8rem;
+        color: #58718c;
+      }
+
+      .feedback-panel-shell {
+        display: grid;
+        gap: 0.8rem;
+      }
+
+      .feedback-panel-header {
+        border: 1px solid #ccdded;
+        border-radius: 12px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(247, 251, 255, 0.98));
+        padding: 0.85rem 0.95rem;
+        box-shadow: 0 8px 24px rgba(1, 29, 73, 0.04);
+      }
+
+      .feedback-panel-header h2 {
+        color: #153a68;
+        font-size: 1.1rem;
+      }
+
+      .feedback-panel-header p {
+        margin: 0.35rem 0 0;
+        max-width: 72ch;
+        color: #365271;
+      }
+
+      .feedback-section {
+        border: 1px solid #ccdded;
+        border-radius: 12px;
+        background: linear-gradient(180deg, rgba(250, 253, 255, 0.98), rgba(255, 255, 255, 0.98));
+        padding: 0.8rem;
+        display: grid;
+        gap: 0.65rem;
+      }
+
+      .feedback-section-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 0.35rem 0.8rem;
+      }
+
+      .feedback-section-header h3 {
+        font-size: 0.96rem;
+        color: #203f61;
+      }
+
+      .feedback-list {
+        display: grid;
+        gap: 0.65rem;
+      }
+
+      .feedback-card {
+        border: 1px solid #d5e3f0;
+        border-left: 4px solid var(--cuny-blue);
+        border-radius: 12px;
+        background: #ffffff;
+        padding: 0.72rem 0.78rem;
+        box-shadow: 0 6px 16px rgba(0, 51, 161, 0.05);
+        display: grid;
+        gap: 0.42rem;
+      }
+
+      .feedback-card-meta {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.35rem 0.6rem;
+      }
+
+      .feedback-source {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid #bfd2e5;
+        border-radius: 999px;
+        background: #eef5ff;
+        color: #1f4674;
+        padding: 0.14rem 0.5rem;
+        font-size: 0.74rem;
+        font-weight: 700;
+      }
+
+      .feedback-date {
+        margin: 0;
+        font-size: 0.78rem;
+        color: #58718c;
+      }
+
+      .feedback-comment {
+        margin: 0;
+        font-size: 0.9rem;
+        line-height: 1.5;
+        color: #1f334a;
+      }
+
+      .feedback-empty {
+        margin: 0;
+        border: 1px dashed #bfd2e5;
+        border-radius: 10px;
+        padding: 0.65rem;
+        text-align: center;
+        background: #ffffff;
+        color: #4c6480;
+      }
+
+      .empty-state {
+        color: #4c6480;
+        font-size: 0.9rem;
+      }
+
+      .app-footer-note {
+        margin-top: 0.9rem;
+        padding: 0.6rem 0.72rem;
+        border: 1px solid #d5e3f1;
+        border-radius: 10px;
+        background: #f8fbff;
+        display: flex;
+        gap: 0.52rem;
+        align-items: flex-start;
+      }
+
+      .app-footer-note p {
+        margin: 0;
+        color: #375470;
+        font-size: 0.82rem;
+        line-height: 1.35;
+      }
+
+      @media (max-width: 1024px) {
+        .dashboard-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 860px) {
+        .app-shell {
+          padding: 1.25rem 0.85rem 2rem;
+        }
+
+        .app-header {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 0.85rem;
+        }
+
+        .two-col,
+        .three-col,
+        .dashboard-panels,
+        .phase-grid,
+        .timeline-rail {
+          grid-template-columns: 1fr;
+        }
+
+        .scope-toggle {
+          width: 100%;
+          min-width: 0;
+        }
+
+        .dashboard-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .intake-helper-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 768px) {
+        input,
+        select,
+        textarea,
+        button {
+          font-size: 16px;
+        }
+
+        .tab-nav {
+          gap: 0.38rem;
+        }
+
+        .tab-btn {
+          padding: 0.45rem 0.34rem;
+          font-size: 0.8rem;
+        }
+
+        .tab-panel {
+          padding: 0.95rem;
+        }
+
+        .dashboard-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .progress-row {
+          grid-template-columns: 1fr;
+          gap: 0.26rem;
+        }
+
+        .solution-actions {
+          width: 100%;
+        }
+
+        .solution-actions > button {
+          flex: 1 1 calc(50% - 0.5rem);
+        }
+
+        .tracker-table,
+        .status-table {
+          min-width: 0;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .loader-ring,
+        .loader-progress-fill.animate {
+          animation: none;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .app-shell {
+          padding: 1rem 0.6rem 1.1rem;
+        }
+
+        .eyebrow-wrap {
+          align-items: flex-start;
+          gap: 0.55rem;
+        }
+
+        .header-logo {
+          width: 44px;
+        }
+
+        h1 {
+          font-size: 1.95rem;
+        }
+
+        .tab-btn {
+          padding: 0.4rem 0.2rem;
+          font-size: 0.72rem;
+        }
+      }
+
+      @media (max-width: 420px) {
+        h1 {
+          font-size: 1.72rem;
+        }
+
+        .scope-option span {
+          font-size: 0.76rem;
+        }
+
+        .tab-btn {
+          padding: 0.38rem 0.12rem;
+          font-size: 0.66rem;
+        }
+      }
+
+      @media print {
+        @page {
+          size: Letter portrait;
+          margin: 0.55in;
+        }
+
+        body {
+          background: #ffffff;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+
+        .app-header,
+        .tab-nav,
+        #tab-intake,
+        #tab-dashboard,
+        #tab-feedback,
+        .solution-header,
+        .solution-meta,
+        .solution-actions,
+        .copy-btn,
+        .app-footer-note {
+          display: none !important;
+        }
+
+        #tab-package {
+          display: block !important;
+          box-shadow: none;
+          border: none;
+          padding: 0;
+          background: #fff;
+        }
+
+        .package-pdf-header {
+          display: block !important;
+          margin: 0 0 0.55rem;
+          padding: 0.52rem 0.64rem;
+          border: 1px solid #c9dced;
+          border-left: 5px solid var(--cuny-blue);
+          border-radius: 10px;
+          background: #f6faff;
+          page-break-inside: avoid;
+          break-inside: avoid;
+        }
+
+        .package-pdf-header h1 {
+          margin: 0;
+          font-size: 14pt;
+          line-height: 1.2;
+          color: var(--cuny-blue-dark);
+        }
+
+        .package-pdf-header p {
+          margin: 0.28rem 0 0;
+          font-size: 10pt;
+          line-height: 1.35;
+          color: #1f3e5f;
+        }
+
+        .package-pdf-toc {
+          display: block !important;
+          margin: 0 0 0.55rem;
+          padding: 0.5rem 0.64rem 0.56rem;
+          border: 1px solid #d3e0ee;
+          border-radius: 10px;
+          background: #ffffff;
+          page-break-inside: avoid;
+          break-inside: avoid;
+        }
+
+        .package-pdf-toc h2 {
+          margin: 0 0 0.22rem;
+          font-size: 11.5pt;
+          color: var(--cuny-blue-dark);
+        }
+
+        .toc-item {
+          margin: 0.14rem 0;
+          font-size: 9.8pt;
+          line-height: 1.26;
+          color: #20354d;
+        }
+
+        .toc-link {
+          gap: 0.3rem;
+        }
+
+        .section-card,
+        .dashboard-card {
+          box-shadow: none;
+          break-inside: avoid;
+          page-break-inside: avoid;
+        }
+
+        .app-shell {
+          max-width: none;
+          padding: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="header-copy">
+          <div class="eyebrow-wrap">
+            <button type="button" class="logo-home-btn" id="logoHomeBtn" aria-label="Return to intake">
+              <svg class="header-logo" viewBox="0 0 64 64" role="img" aria-hidden="true">
+                <defs>
+                  <linearGradient id="logoShift" x1="14" y1="45" x2="49" y2="17" gradientUnits="userSpaceOnUse">
+                    <stop offset="0" stop-color="#0033a1"></stop>
+                    <stop offset="0.55" stop-color="#1f5cff"></stop>
+                    <stop offset="1" stop-color="#00afeb"></stop>
+                  </linearGradient>
+                </defs>
+                <rect x="5.5" y="5.5" width="53" height="53" rx="15" fill="#f8fbff" stroke="#bdd1e6"></rect>
+                <path d="M17.5 18.5V44.5" fill="none" stroke="#d5e3f0" stroke-width="2.4" stroke-linecap="round"></path>
+                <rect x="12.5" y="15.5" width="12.5" height="7" rx="3.5" fill="#e7f0ff" stroke="#84a9d6"></rect>
+                <rect x="12.5" y="28.5" width="12.5" height="7" rx="3.5" fill="#eef6ff" stroke="#9bb8de"></rect>
+                <rect x="12.5" y="41.5" width="12.5" height="7" rx="3.5" fill="#f4fbff" stroke="#a8cadd"></rect>
+                <path d="M25.5 19H30.2L34 23.1" fill="none" stroke="#7f9fd0" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M25.5 32H28.5L34 32" fill="none" stroke="#5f87cd" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M25.5 45H30.2L34 40.9" fill="none" stroke="#5fa8d8" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"></path>
+                <rect x="28" y="28" width="8" height="8" rx="2.3" transform="rotate(45 32 32)" fill="#ffffff" stroke="#7b9ed1" stroke-width="1.8"></rect>
+                <path d="M35.5 32C39.8 32 42.3 30.1 44.4 27.6C46.4 25.2 47.5 22.8 47.9 19.8" fill="none" stroke="url(#logoShift)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M43.5 18.7H48.8V24" fill="none" stroke="#ffb71b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                <circle cx="48.3" cy="18.7" r="5" fill="#fff3d6" stroke="#c89210"></circle>
+                <circle cx="48.3" cy="18.7" r="1.8" fill="#c89210"></circle>
+              </svg>
+            </button>
+            <p class="eyebrow">
+              <span class="eyebrow-main">Organizational Change Strategy &amp; Readiness</span>
+              <span class="eyebrow-subtitle">Static prototype for project, program, and portfolio change planning - Created by Jetmir Troshani</span>
+            </p>
+          </div>
+          <h1>Change Management Solution Builder</h1>
+          <p class="app-description">
+            <strong>Purpose:</strong> The Change Management Solution Builder helps project, program, and portfolio managers turn a change intake into a practical package for sponsorship, stakeholder alignment, communications, training, readiness, and sustainment.
+            <strong>How it works:</strong> Complete the intake with as much detail as possible, then click "Generate Change Package." The page assembles a clean front-end prototype with an executive summary, three-phase plan, dashboard indicators, and export-ready outputs that can be refined for formal delivery.
+          </p>
+        </div>
+
+        <section class="scope-toggle" role="group" aria-label="Change scope">
+          <span class="toggle-label">Change Scope</span>
+          <div class="scope-options">
+            <label class="scope-option">
+              <input type="radio" name="changeScope" value="Targeted" />
+              <span>Targeted</span>
+            </label>
+            <label class="scope-option">
+              <input type="radio" name="changeScope" value="Coordinated" checked />
+              <span>Coordinated</span>
+            </label>
+            <label class="scope-option">
+              <input type="radio" name="changeScope" value="Enterprise" />
+              <span>Enterprise</span>
+            </label>
+          </div>
+          <div class="scope-guidance">
+            <p class="scope-recommendation" id="scopeRecommendation" aria-live="polite"></p>
+            <ul class="scope-guidance-list">
+              <li><strong>Targeted:</strong> Single function, contained audience, and limited workflow disruption.</li>
+              <li><strong>Coordinated:</strong> Cross-functional rollout with shared communications, training, and readiness checkpoints.</li>
+              <li><strong>Enterprise:</strong> Portfolio or institution-wide change with heavy dependencies, governance, and reinforcement needs.</li>
+            </ul>
+          </div>
+        </section>
+      </header>
+
+      <nav class="tab-nav" role="tablist" aria-label="Dashboard sections">
+        <button class="tab-btn active" id="tabbtn-intake" data-tab="intake" role="tab" aria-selected="true" aria-controls="tab-intake" type="button">Intake</button>
+        <button class="tab-btn" id="tabbtn-package" data-tab="package" role="tab" aria-selected="false" aria-controls="tab-package" type="button">Change Package</button>
+        <button class="tab-btn" id="tabbtn-dashboard" data-tab="dashboard" role="tab" aria-selected="false" aria-controls="tab-dashboard" type="button">Dashboard</button>
+        <button class="tab-btn" id="tabbtn-feedback" data-tab="feedback" role="tab" aria-selected="false" aria-controls="tab-feedback" type="button">Feedback</button>
+      </nav>
+
+      <main>
+        <section class="tab-panel active" id="tab-intake" role="tabpanel" tabindex="0" aria-labelledby="tabbtn-intake">
+          <section class="ai-assist-box" aria-label="Intake helper tools">
+            <div class="intake-helper-grid">
+              <div class="intake-helper-card">
+                <button class="secondary-btn" type="button" id="suggestGuidanceBtn">Suggest Missing Intake Guidance</button>
+                <p class="helper-text">Reviews the intake for missing or thin inputs and highlights what to strengthen before generating the package.</p>
+              </div>
+              <div class="intake-helper-card">
+                <button class="secondary-btn" type="button" id="loadSampleCaseBtn">Load Sample Case</button>
+                <p class="helper-text">Loads a realistic organizational change scenario into the intake so you can preview the finished experience.</p>
+              </div>
+            </div>
+            <p id="intakeHelperStatus" class="intake-helper-status" aria-live="polite"></p>
+          </section>
+
+          <form id="intakeForm" novalidate>
+            <p class="required-note"><span class="required-indicator" aria-hidden="true">*</span> Required fields</p>
+
+            <details class="intake-section" open>
+              <summary>Change profile</summary>
+              <div class="intake-section-body">
+                <div class="grid three-col">
+                  <label>
+                    <span class="field-label-text">Industry <span class="required-indicator" aria-hidden="true">*</span></span>
+                    <select id="industry" name="industry" required data-required-label="Industry">
+                      <option value="">Select industry</option>
+                      <option>Higher Education</option>
+                      <option>Healthcare</option>
+                      <option>Public Sector</option>
+                      <option>Nonprofit</option>
+                      <option>Financial Services</option>
+                      <option>Technology</option>
+                      <option>Retail</option>
+                      <option>Manufacturing</option>
+                    </select>
+                    <span class="field-error" id="error-industry" aria-live="polite"></span>
+                  </label>
+
+                  <label>
+                    <span class="field-label-text">Organization size <span class="required-indicator" aria-hidden="true">*</span></span>
+                    <select id="organizationSize" name="organizationSize" required data-required-label="Organization size">
+                      <option value="">Select organization size</option>
+                      <option>Small (1-249)</option>
+                      <option>Mid-size (250-999)</option>
+                      <option>Large (1,000-4,999)</option>
+                      <option>Enterprise (5,000+)</option>
+                    </select>
+                    <span class="field-error" id="error-organizationSize" aria-live="polite"></span>
+                  </label>
+
+                  <label>
+                    <span class="field-label-text">Type of change <span class="required-indicator" aria-hidden="true">*</span></span>
+                    <select id="changeType" name="changeType" required data-required-label="Type of change">
+                      <option value="">Select change type</option>
+                      <option>Technology rollout</option>
+                      <option>Process redesign</option>
+                      <option>Policy or compliance update</option>
+                      <option>Organizational structure change</option>
+                      <option>Service model change</option>
+                      <option>Portfolio transformation</option>
+                    </select>
+                    <span class="field-error" id="error-changeType" aria-live="polite"></span>
+                  </label>
+                </div>
+
+                <label>
+                  <span class="field-label-text">Business area or departments affected <span class="required-indicator" aria-hidden="true">*</span></span>
+                  <textarea
+                    id="affectedAreas"
+                    name="affectedAreas"
+                    required
+                    data-required-label="Business area or departments affected"
+                    aria-describedby="example-affectedAreas"
+                    placeholder="Example: Enrollment, Advising, Registrar, IT Service Desk"
+                  ></textarea>
+                  <span class="field-example" id="example-affectedAreas">List one area per line or separate with commas.</span>
+                  <span class="field-error" id="error-affectedAreas" aria-live="polite"></span>
+                </label>
+
+                <div class="grid two-col">
+                  <label>
+                    <span class="field-label-text">Executive sponsor <span class="required-indicator" aria-hidden="true">*</span></span>
+                    <input id="executiveSponsor" name="executiveSponsor" type="text" required data-required-label="Executive sponsor" />
+                    <span class="field-error" id="error-executiveSponsor" aria-live="polite"></span>
+                  </label>
+
+                  <label>
+                    <span class="field-label-text">Change owner or lead <span class="required-indicator" aria-hidden="true">*</span></span>
+                    <input id="changeLead" name="changeLead" type="text" required data-required-label="Change owner or lead" />
+                    <span class="field-error" id="error-changeLead" aria-live="polite"></span>
+                  </label>
+                </div>
+
+                <label>
+                  <span class="field-label-text">Success measures or desired outcomes <span class="required-indicator" aria-hidden="true">*</span></span>
+                  <textarea
+                    id="successMeasures"
+                    name="successMeasures"
+                    required
+                    data-required-label="Success measures or desired outcomes"
+                    aria-describedby="example-successMeasures"
+                    placeholder="Example: 85% training completion, 30% reduction in exceptions, positive sponsor pulse score"
+                  ></textarea>
+                  <span class="field-example" id="example-successMeasures">Add measurable outcomes, one per line if possible.</span>
+                  <span class="field-error" id="error-successMeasures" aria-live="polite"></span>
+                </label>
+              </div>
+            </details>
+
+            <details class="intake-section" open>
+              <summary>People and adoption planning</summary>
+              <div class="intake-section-body">
+                <label>
+                  <span class="field-label-text">Key stakeholders <span class="required-indicator" aria-hidden="true">*</span></span>
+                  <textarea
+                    id="stakeholders"
+                    name="stakeholders"
+                    required
+                    data-required-label="Key stakeholders"
+                    aria-describedby="example-stakeholders"
+                    placeholder="Example: Cabinet, managers, frontline staff, students, faculty, support teams"
+                  ></textarea>
+                  <span class="field-example" id="example-stakeholders">List the main groups that must understand, adopt, or support the change.</span>
+                  <span class="field-error" id="error-stakeholders" aria-live="polite"></span>
+                </label>
+
+                <label>
+                  <span class="field-label-text">Anticipated resistance or challenges</span>
+                  <textarea
+                    id="resistance"
+                    name="resistance"
+                    aria-describedby="example-resistance"
+                    placeholder="Example: workload concerns, competing priorities, change fatigue, policy ambiguity"
+                  ></textarea>
+                  <span class="field-example" id="example-resistance">Add known friction points, historical concerns, or expected adoption barriers.</span>
+                </label>
+
+                <div class="grid two-col">
+                  <label>
+                    <span class="field-label-text">Training needs</span>
+                    <textarea
+                      id="trainingNeeds"
+                      name="trainingNeeds"
+                      aria-describedby="example-training"
+                      placeholder="Example: role-based sessions, job aids, manager coaching, office hours"
+                    ></textarea>
+                    <span class="field-example" id="example-training">Identify the training formats or capabilities required for adoption.</span>
+                  </label>
+
+                  <label>
+                    <span class="field-label-text">Communication needs</span>
+                    <textarea
+                      id="communicationNeeds"
+                      name="communicationNeeds"
+                      aria-describedby="example-communications"
+                      placeholder="Example: sponsor memo, FAQ, town hall, weekly updates, launch reminders"
+                    ></textarea>
+                    <span class="field-example" id="example-communications">Capture channels, timing, and message types you already know will be needed.</span>
+                  </label>
+                </div>
+              </div>
+            </details>
+
+            <details class="intake-section" open>
+              <summary>Timeline, risk, and delivery conditions</summary>
+              <div class="intake-section-body">
+                <div class="grid two-col">
+                  <label>
+                    <span class="field-label-text">Timeline or target implementation date <span class="required-indicator" aria-hidden="true">*</span></span>
+                    <input id="targetDate" name="targetDate" type="date" required data-required-label="Timeline or target implementation date" />
+                    <span class="field-error" id="error-targetDate" aria-live="polite"></span>
+                  </label>
+
+                  <label>
+                    <span class="field-label-text">Implementation cadence</span>
+                    <select id="cadence" name="cadence">
+                      <option value="Phased">Phased</option>
+                      <option value="Wave-based">Wave-based</option>
+                      <option value="Big bang">Big bang</option>
+                      <option value="Pilot then expand">Pilot then expand</option>
+                    </select>
+                  </label>
+                </div>
+
+                <label>
+                  <span class="field-label-text">Risks, dependencies, or constraints</span>
+                  <textarea
+                    id="risks"
+                    name="risks"
+                    aria-describedby="example-risks"
+                    placeholder="Example: overlapping initiatives, staffing limits, policy approvals, vendor timing"
+                  ></textarea>
+                  <span class="field-example" id="example-risks">Include timing dependencies, compliance considerations, staffing limits, or high-risk assumptions.</span>
+                </label>
+              </div>
+            </details>
+
+            <section class="privacy-notice" aria-label="Privacy and data retention disclaimer">
+              <div class="privacy-head">
+                <span class="info-icon" aria-hidden="true">i</span>
+                <div>
+                  <p class="privacy-title">Privacy &amp; Data Retention (Disclaimer)</p>
+                  <p class="privacy-text">
+                    This prototype stores your intake and generated package in this browser session only. Session data is automatically deleted after 15 minutes of inactivity, so export the package if you want to keep a copy.
+                  </p>
+                </div>
+              </div>
+              <details class="privacy-learn-more">
+                <summary>Learn more</summary>
+                <ul>
+                  <li>No backend or server-side storage</li>
+                  <li>Session-only draft and generated package retention</li>
+                  <li>Automatic deletion after 15 minutes</li>
+                  <li>Export required to keep results outside the session</li>
+                </ul>
+              </details>
+            </section>
+
+            <p id="retentionStatus" class="retention-status" aria-live="polite"></p>
+
+            <div class="actions-row">
+              <button class="primary-btn" type="submit" id="generatePackageBtn">Generate Change Package</button>
+              <p id="generationStatus" aria-live="polite" class="visually-hidden"></p>
+            </div>
+          </form>
+
+          <aside class="followup-questions hidden" id="followupQuestions" aria-live="polite">
+            <h2>Targeted follow-up questions</h2>
+            <p>Add these details to strengthen the package:</p>
+            <ul id="followupList"></ul>
+          </aside>
+        </section>
+
+        <section class="tab-panel" id="tab-package" role="tabpanel" tabindex="0" aria-labelledby="tabbtn-package">
+          <div class="solution-header">
+            <h2>Organizational Change Package</h2>
+            <div class="solution-actions">
+              <button type="button" class="secondary-btn" id="copySummaryBtn">Copy Summary</button>
+              <button type="button" class="primary-btn" id="exportPdfBtn">Export PDF</button>
+              <button type="button" class="secondary-btn" id="exportCsvBtn">Export CSV</button>
+              <button type="button" class="secondary-btn" id="viewDashboardBtn">View Dashboard</button>
+            </div>
+          </div>
+
+          <div id="packageMeta" class="solution-meta"></div>
+          <header class="package-pdf-header" id="packagePdfHeader" aria-live="polite">
+            <h1 id="packagePdfProjectName">Change Management Solution Builder</h1>
+            <p id="packagePdfProjectSummary">Generate a change package to prepare a PDF-ready summary with a table of contents.</p>
+          </header>
+          <section class="package-pdf-toc" id="packagePdfToc" aria-label="Table of contents">
+            <h2>Table of Contents</h2>
+            <ol class="package-pdf-toc-list" id="packagePdfTocList">
+              <li class="toc-item">
+                <a class="toc-link" href="#package-section-executive">
+                  <span class="toc-index">1.</span>
+                  <span class="toc-title">Generate a change package to build the table of contents.</span>
+                </a>
+              </li>
+            </ol>
+          </section>
+          <div class="solution-disclaimer">
+            This change package is starter guidance generated from the intake. It is intended to accelerate early planning, structure executive conversations, and provide a clear front-end prototype for change readiness, communications, training, and sustainment.
+          </div>
+
+          <div class="section-card accent-summary" id="package-section-executive">
+            <div class="card-header">
+              <h3>Executive change summary</h3>
+              <button type="button" class="copy-btn" data-copy-target="executiveSummary">Copy</button>
+            </div>
+            <pre id="executiveSummary" class="section-content">Generate a change package from Intake to view this section.</pre>
+          </div>
+
+          <div class="section-card accent-phase" id="package-section-phases">
+            <div class="card-header">
+              <h3>Three-phase change structure</h3>
+              <p>Preparing for Change, Managing Change, and Sustaining Change with dated checkpoints.</p>
+            </div>
+            <div id="phaseGrid" class="phase-grid">
+              <div class="phase-card">
+                <h4>Preparing for Change</h4>
+                <span class="phase-window">Window pending</span>
+                <span class="phase-status phase-upcoming">Upcoming</span>
+                <ul class="phase-list">
+                  <li>Generate a change package to build the phase plan.</li>
+                </ul>
+              </div>
+              <div class="phase-card">
+                <h4>Managing Change</h4>
+                <span class="phase-window">Window pending</span>
+                <span class="phase-status phase-upcoming">Upcoming</span>
+                <ul class="phase-list">
+                  <li>Generate a change package to build the phase plan.</li>
+                </ul>
+              </div>
+              <div class="phase-card">
+                <h4>Sustaining Change</h4>
+                <span class="phase-window">Window pending</span>
+                <span class="phase-status phase-upcoming">Upcoming</span>
+                <ul class="phase-list">
+                  <li>Generate a change package to build the phase plan.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-card accent-people" id="package-section-impact">
+            <div class="card-header">
+              <h3>Stakeholder impact analysis</h3>
+              <button type="button" class="copy-btn" id="copyImpactBtn">Copy</button>
+            </div>
+            <div class="matrix-wrap">
+              <table class="tracker-table" aria-label="Stakeholder impact analysis">
+                <thead>
+                  <tr>
+                    <th scope="col">Stakeholder group</th>
+                    <th scope="col">Impact level</th>
+                    <th scope="col">Change required</th>
+                    <th scope="col">Support needed</th>
+                  </tr>
+                </thead>
+                <tbody id="impactTableBody">
+                  <tr>
+                    <td colspan="4">Generate a change package from Intake to view the stakeholder impact analysis.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="section-card accent-comms" id="package-section-communication">
+            <div class="card-header">
+              <h3>Communication plan</h3>
+              <button type="button" class="copy-btn" id="copyCommunicationBtn">Copy</button>
+            </div>
+            <div class="matrix-wrap">
+              <table class="tracker-table" aria-label="Communication plan">
+                <thead>
+                  <tr>
+                    <th scope="col">Audience</th>
+                    <th scope="col">Message focus</th>
+                    <th scope="col">Channel and timing</th>
+                    <th scope="col">Owner</th>
+                  </tr>
+                </thead>
+                <tbody id="communicationTableBody">
+                  <tr>
+                    <td colspan="4">Generate a change package from Intake to view the communication plan.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="section-card accent-risks" id="package-section-resistance">
+            <div class="card-header">
+              <h3>Resistance management approach</h3>
+              <button type="button" class="copy-btn" data-copy-target="resistanceApproach">Copy</button>
+            </div>
+            <pre id="resistanceApproach" class="section-content">Generate a change package from Intake to view this section.</pre>
+          </div>
+
+          <div class="section-card accent-summary" id="package-section-sponsorship">
+            <div class="card-header">
+              <h3>Sponsorship and engagement plan</h3>
+              <button type="button" class="copy-btn" data-copy-target="sponsorshipPlan">Copy</button>
+            </div>
+            <pre id="sponsorshipPlan" class="section-content">Generate a change package from Intake to view this section.</pre>
+          </div>
+
+          <div class="section-card accent-next" id="package-section-training">
+            <div class="card-header">
+              <h3>Training and readiness plan</h3>
+              <button type="button" class="copy-btn" data-copy-target="trainingPlan">Copy</button>
+            </div>
+            <pre id="trainingPlan" class="section-content">Generate a change package from Intake to view this section.</pre>
+          </div>
+
+          <div class="section-card accent-phase" id="package-section-timeline">
+            <div class="card-header">
+              <h3>Change timeline</h3>
+              <button type="button" class="copy-btn" id="copyTimelineBtn">Copy</button>
+            </div>
+            <ol id="timelineRail" class="timeline-rail" aria-label="Change timeline">
+              <li class="timeline-node">
+                <span class="timeline-title">Preparing for Change</span>
+                <span class="timeline-detail">Generate a change package to populate the timeline.</span>
+                <span class="timeline-date">TBD</span>
+              </li>
+              <li class="timeline-node">
+                <span class="timeline-title">Managing Change</span>
+                <span class="timeline-detail">Generate a change package to populate the timeline.</span>
+                <span class="timeline-date">TBD</span>
+              </li>
+              <li class="timeline-node">
+                <span class="timeline-title">Sustaining Change</span>
+                <span class="timeline-detail">Generate a change package to populate the timeline.</span>
+                <span class="timeline-date">TBD</span>
+              </li>
+            </ol>
+          </div>
+
+          <div class="section-card accent-next" id="package-section-sustainment">
+            <div class="card-header">
+              <h3>Sustainment checklist</h3>
+              <button type="button" class="copy-btn" id="copySustainmentBtn">Copy</button>
+            </div>
+            <div class="dashboard-body">
+              <ul id="sustainmentChecklist" class="checklist-list">
+                <li>Generate a change package from Intake to view the sustainment checklist.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="section-card accent-summary" id="package-section-next-steps">
+            <div class="card-header">
+              <h3>Next steps and recommendations</h3>
+              <button type="button" class="copy-btn" data-copy-target="nextSteps">Copy</button>
+            </div>
+            <pre id="nextSteps" class="section-content">Generate a change package from Intake to view this section.</pre>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="tab-dashboard" role="tabpanel" tabindex="0" aria-labelledby="tabbtn-dashboard">
+          <div class="dashboard-header">
+            <h2>Change Readiness Dashboard</h2>
+            <button type="button" class="secondary-btn" id="dashboardBackToPackageBtn">Return to Package</button>
+          </div>
+          <div id="dashboardMeta" class="dashboard-meta">Generate a package to view readiness indicators, milestone timing, and stakeholder status.</div>
+
+          <div class="dashboard-grid" id="dashboardMetrics">
+            <div class="dashboard-metric">
+              <p class="dashboard-metric-label">Overall readiness</p>
+              <p class="dashboard-metric-value">0%</p>
+              <p class="dashboard-metric-meta">No change package generated yet.</p>
+            </div>
+            <div class="dashboard-metric">
+              <p class="dashboard-metric-label">Sponsor engagement</p>
+              <p class="dashboard-metric-value">0%</p>
+              <p class="dashboard-metric-meta">Awaiting generated plan.</p>
+            </div>
+            <div class="dashboard-metric">
+              <p class="dashboard-metric-label">Training progress</p>
+              <p class="dashboard-metric-value">0%</p>
+              <p class="dashboard-metric-meta">Awaiting generated plan.</p>
+            </div>
+            <div class="dashboard-metric">
+              <p class="dashboard-metric-label">Communication milestones</p>
+              <p class="dashboard-metric-value">0</p>
+              <p class="dashboard-metric-meta">Awaiting generated plan.</p>
+            </div>
+            <div class="dashboard-metric">
+              <p class="dashboard-metric-label">Open risks</p>
+              <p class="dashboard-metric-value">0</p>
+              <p class="dashboard-metric-meta">Awaiting generated plan.</p>
+            </div>
+          </div>
+
+          <div class="dashboard-panels">
+            <section class="dashboard-card accent-summary">
+              <div class="card-header">
+                <h3>Readiness indicators</h3>
+              </div>
+              <div class="dashboard-body">
+                <div id="readinessIndicators" class="progress-stack">
+                  <p class="empty-state">Generate a package to populate readiness indicators.</p>
+                </div>
+              </div>
+            </section>
+
+            <section class="dashboard-card accent-risks">
+              <div class="card-header">
+                <h3>Key risks and mitigation items</h3>
+              </div>
+              <div class="dashboard-body">
+                <ul id="dashboardRisks" class="risk-list">
+                  <li>Generate a package to populate key risks and mitigation items.</li>
+                </ul>
+              </div>
+            </section>
+
+            <section class="dashboard-card accent-next">
+              <div class="card-header">
+                <h3>Training progress</h3>
+              </div>
+              <div class="dashboard-body">
+                <div id="trainingProgress" class="progress-stack">
+                  <p class="empty-state">Generate a package to populate training progress.</p>
+                </div>
+              </div>
+            </section>
+
+            <section class="dashboard-card accent-comms">
+              <div class="card-header">
+                <h3>Communication milestones</h3>
+              </div>
+              <div class="dashboard-body">
+                <ul id="communicationMilestones" class="milestone-list">
+                  <li>Generate a package to populate communication milestones.</li>
+                </ul>
+              </div>
+            </section>
+
+            <section class="dashboard-card dashboard-card-wide accent-people">
+              <div class="card-header">
+                <h3>Stakeholder engagement status</h3>
+              </div>
+              <div class="matrix-wrap">
+                <table class="status-table" aria-label="Stakeholder engagement status">
+                  <thead>
+                    <tr>
+                      <th scope="col">Stakeholder group</th>
+                      <th scope="col">Status</th>
+                      <th scope="col">Touchpoint</th>
+                      <th scope="col">Owner</th>
+                    </tr>
+                  </thead>
+                  <tbody id="stakeholderStatusBody">
+                    <tr>
+                      <td colspan="4">Generate a package to populate stakeholder engagement status.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="tab-feedback" role="tabpanel" tabindex="0" aria-labelledby="tabbtn-feedback">
+          <div class="feedback-panel-shell">
+            <section class="feedback-panel-header">
+              <h2>Feedback and refinement notes</h2>
+              <p>Use this space to capture pilot feedback, stakeholder reactions, or adjustment requests while refining the prototype for broader organizational change use.</p>
+            </section>
+
+            <section class="feedback-section" aria-label="Feedback entries">
+              <div class="feedback-section-header">
+                <h3>Feedback entries</h3>
+                <p class="helper-text">Reference notes for prototype refinement.</p>
+              </div>
+              <div class="feedback-list" id="feedbackList"></div>
+              <p class="feedback-empty" id="feedbackEmpty" hidden>No feedback yet.</p>
+            </section>
+          </div>
+        </section>
+      </main>
+
+      <div class="generation-loader" id="generationLoader" role="status" aria-live="polite" aria-hidden="true">
+        <div class="loader-card">
+          <div class="loader-ring" aria-hidden="true"></div>
+          <h3>Generating your Change Package</h3>
+          <p>Preparing the executive summary, stakeholder impact analysis, communications plan, and readiness dashboard...</p>
+          <div class="loader-progress">
+            <span class="loader-progress-fill" id="loaderProgressFill"></span>
+          </div>
+        </div>
+      </div>
+
+      <footer class="app-footer-note" aria-label="Privacy note">
+        <span class="info-icon" aria-hidden="true">i</span>
+        <p>Privacy &amp; Data Retention: Session-only data is automatically deleted after 15 minutes of inactivity. Export PDF or CSV to keep a copy.</p>
+      </footer>
+    </div>
+
+    <script>
+      const STORAGE_KEY = "changeManagementPrototypeState";
+      const RETENTION_MS = 15 * 60 * 1000;
+      const DEFAULT_FEEDBACK = [
+        {
+          id: "fb-2026-03-01-1",
+          source: "KM",
+          role: "Program Manager",
+          receivedAt: "2026-03-01",
+          comment: "The layout feels executive-ready. The phased change structure makes it easier to discuss readiness work without opening a separate deck."
+        },
+        {
+          id: "fb-2026-03-03-2",
+          source: "LT",
+          role: "PMO Lead",
+          receivedAt: "2026-03-03",
+          comment: "The dashboard framing is useful. It would help leaders quickly see where sponsor reinforcement, training, or communication planning is thin."
+        },
+        {
+          id: "fb-2026-03-05-3",
+          source: "RS",
+          role: "Change Lead",
+          receivedAt: "2026-03-05",
+          comment: "The stakeholder impact and sustainment sections are the strongest parts of the prototype. They connect intake details to practical actions."
+        }
+      ];
+
+      const SAMPLE_CASE = {
+        industry: "Higher Education",
+        organizationSize: "Enterprise (5,000+)",
+        changeType: "Technology rollout",
+        affectedAreas: "Academic Advising\nStudent Affairs\nRegistrar\nIT Service Desk\nInstitutional Research",
+        executiveSponsor: "Dr. Elena Morales, Provost",
+        changeLead: "Alexis Reed, Director of Change Enablement",
+        stakeholders: "Cabinet and executive leaders\nDepartment directors and managers\nAcademic advisors and frontline staff\nFaculty partners\nStudents\nIT and reporting teams",
+        resistance: "Change fatigue from multiple recent initiatives\nConcerns about added workload during peak registration periods\nInconsistent local processes that may slow adoption",
+        trainingNeeds: "Role-based virtual training sessions\nManager briefing toolkit\nQuick-reference job aids\nOpen office hours during rollout",
+        communicationNeeds: "Sponsor launch message\nManager cascade briefings\nFrequently asked questions\nWeekly readiness updates\nGo-live reinforcement messages",
+        targetDate: "2026-09-01",
+        cadence: "Pilot then expand",
+        risks: "Registration calendar overlap\nSupport staffing constraints\nLocal process variations between departments\nDependency on data cleanup before launch",
+        successMeasures: "85% staff training completion before go-live\n90% manager participation in readiness briefings\n30% reduction in manual handoff delays within 60 days\nPositive sponsor pulse check after launch",
+        changeScope: "Enterprise"
+      };
+
+      const tabs = document.querySelectorAll(".tab-btn");
+      const panels = {
+        intake: document.getElementById("tab-intake"),
+        package: document.getElementById("tab-package"),
+        dashboard: document.getElementById("tab-dashboard"),
+        feedback: document.getElementById("tab-feedback")
+      };
+
+      const intakeForm = document.getElementById("intakeForm");
+      const generatePackageBtnEl = document.getElementById("generatePackageBtn");
+      const requiredFields = Array.from(intakeForm.querySelectorAll("input[required], textarea[required], select[required]"));
+      const followupQuestionsEl = document.getElementById("followupQuestions");
+      const followupListEl = document.getElementById("followupList");
+      const intakeHelperStatusEl = document.getElementById("intakeHelperStatus");
+      const generationStatusEl = document.getElementById("generationStatus");
+      const generationLoaderEl = document.getElementById("generationLoader");
+      const loaderProgressFillEl = document.getElementById("loaderProgressFill");
+      const retentionStatusEl = document.getElementById("retentionStatus");
+      const packageMetaEl = document.getElementById("packageMeta");
+      const packagePdfProjectNameEl = document.getElementById("packagePdfProjectName");
+      const packagePdfProjectSummaryEl = document.getElementById("packagePdfProjectSummary");
+      const packagePdfTocListEl = document.getElementById("packagePdfTocList");
+      const dashboardMetaEl = document.getElementById("dashboardMeta");
+      const scopeRecommendationEl = document.getElementById("scopeRecommendation");
+      const executiveSummaryEl = document.getElementById("executiveSummary");
+      const resistanceApproachEl = document.getElementById("resistanceApproach");
+      const sponsorshipPlanEl = document.getElementById("sponsorshipPlan");
+      const trainingPlanEl = document.getElementById("trainingPlan");
+      const nextStepsEl = document.getElementById("nextSteps");
+      const phaseGridEl = document.getElementById("phaseGrid");
+      const timelineRailEl = document.getElementById("timelineRail");
+      const sustainmentChecklistEl = document.getElementById("sustainmentChecklist");
+      const impactTableBodyEl = document.getElementById("impactTableBody");
+      const communicationTableBodyEl = document.getElementById("communicationTableBody");
+      const dashboardMetricsEl = document.getElementById("dashboardMetrics");
+      const readinessIndicatorsEl = document.getElementById("readinessIndicators");
+      const stakeholderStatusBodyEl = document.getElementById("stakeholderStatusBody");
+      const trainingProgressEl = document.getElementById("trainingProgress");
+      const communicationMilestonesEl = document.getElementById("communicationMilestones");
+      const dashboardRisksEl = document.getElementById("dashboardRisks");
+      const feedbackListEl = document.getElementById("feedbackList");
+      const feedbackEmptyEl = document.getElementById("feedbackEmpty");
+      const scopeInputs = document.querySelectorAll('input[name="changeScope"]');
+
+      const state = {
+        currentPackage: null,
+        feedbackEntries: [...DEFAULT_FEEDBACK],
+        expiresAt: null,
+        cleanupTimer: null,
+        isGenerating: false
+      };
+
+      const PACKAGE_TOC_SECTIONS = [
+        { id: "package-section-executive", title: "Executive change summary" },
+        { id: "package-section-phases", title: "Three-phase change structure" },
+        { id: "package-section-impact", title: "Stakeholder impact analysis" },
+        { id: "package-section-communication", title: "Communication plan" },
+        { id: "package-section-resistance", title: "Resistance management approach" },
+        { id: "package-section-sponsorship", title: "Sponsorship and engagement plan" },
+        { id: "package-section-training", title: "Training and readiness plan" },
+        { id: "package-section-timeline", title: "Change timeline" },
+        { id: "package-section-sustainment", title: "Sustainment checklist" },
+        { id: "package-section-next-steps", title: "Next steps and recommendations" }
+      ];
+
+      init();
+
+      function init() {
+        attachEventHandlers();
+        restoreSessionState();
+        updateScopeRecommendation();
+        renderFeedbackEntries();
+        renderEmptyPackage();
+        renderEmptyDashboard();
+        setActiveTab("intake");
+      }
+
+      function attachEventHandlers() {
+        tabs.forEach((tab) => {
+          tab.addEventListener("click", () => setActiveTab(tab.dataset.tab));
+        });
+
+        document.getElementById("logoHomeBtn").addEventListener("click", () => {
+          setActiveTab("intake");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        requiredFields.forEach((field) => {
+          field.addEventListener("blur", () => {
+            field.dataset.touched = "true";
+            validateField(field);
+          });
+        });
+
+        intakeForm.addEventListener("input", (event) => {
+          const field = event.target;
+          if (requiredFields.includes(field)) {
+            field.dataset.touched = "true";
+            validateField(field);
+          }
+          updateScopeRecommendation();
+          touchSession();
+          persistSessionState();
+        });
+
+        intakeForm.addEventListener("change", () => {
+          updateScopeRecommendation();
+          touchSession();
+          persistSessionState();
+        });
+
+        scopeInputs.forEach((input) => {
+          input.addEventListener("change", () => {
+            updateScopeRecommendation();
+            touchSession();
+            persistSessionState();
+          });
+        });
+
+        document.getElementById("suggestGuidanceBtn").addEventListener("click", () => {
+          const guidance = buildFollowUpQuestions(getIntakeData());
+          renderFollowUps(guidance);
+          intakeHelperStatusEl.textContent = guidance.length
+            ? "Guidance updated based on the current intake."
+            : "The intake covers the essential fields. Generate the package when ready.";
+          touchSession();
+          persistSessionState();
+        });
+
+        document.getElementById("loadSampleCaseBtn").addEventListener("click", () => {
+          loadSampleCase();
+          generationStatusEl.textContent = "Sample case loaded.";
+          intakeHelperStatusEl.textContent = "Sample case loaded into the intake for preview.";
+        });
+
+        intakeForm.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          if (state.isGenerating) return;
+          const validation = validateRequiredFields();
+          if (!validation.isValid) {
+            generationStatusEl.textContent = "Please complete the required fields to continue.";
+            validation.firstInvalidField?.focus();
+            return;
+          }
+
+          state.isGenerating = true;
+          generatePackageBtnEl.disabled = true;
+          generationStatusEl.textContent = "Preparing change package.";
+          startGenerationLoader();
+          try {
+            const changePackage = buildChangePackage(getIntakeData());
+            await wait(5000);
+
+            state.currentPackage = changePackage;
+            renderChangePackage(changePackage);
+            renderDashboard(changePackage);
+            generationStatusEl.textContent = "Change package generated.";
+            setActiveTab("package");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            touchSession(true);
+            persistSessionState();
+          } finally {
+            stopGenerationLoader();
+            generatePackageBtnEl.disabled = false;
+            state.isGenerating = false;
+          }
+        });
+
+        document.getElementById("viewDashboardBtn").addEventListener("click", () => {
+          if (!ensurePackageExists()) return;
+          setActiveTab("dashboard");
+        });
+
+        document.getElementById("dashboardBackToPackageBtn").addEventListener("click", () => {
+          setActiveTab("package");
+        });
+
+        document.getElementById("copySummaryBtn").addEventListener("click", async () => {
+          if (!ensurePackageExists()) return;
+          await copyText(state.currentPackage.summaryText);
+          generationStatusEl.textContent = "Executive summary copied.";
+        });
+
+        document.querySelectorAll("[data-copy-target]").forEach((button) => {
+          button.addEventListener("click", async () => {
+            if (!ensurePackageExists()) return;
+            const targetId = button.dataset.copyTarget;
+            const target = document.getElementById(targetId);
+            if (!target) return;
+            await copyText(target.textContent.trim());
+            generationStatusEl.textContent = "Section copied.";
+          });
+        });
+
+        document.getElementById("copyImpactBtn").addEventListener("click", async () => {
+          if (!ensurePackageExists()) return;
+          await copyText(renderImpactTableText(state.currentPackage.impactRows));
+          generationStatusEl.textContent = "Stakeholder impact analysis copied.";
+        });
+
+        document.getElementById("copyCommunicationBtn").addEventListener("click", async () => {
+          if (!ensurePackageExists()) return;
+          await copyText(renderCommunicationTableText(state.currentPackage.communicationRows));
+          generationStatusEl.textContent = "Communication plan copied.";
+        });
+
+        document.getElementById("copyTimelineBtn").addEventListener("click", async () => {
+          if (!ensurePackageExists()) return;
+          await copyText(renderTimelineText(state.currentPackage.timeline));
+          generationStatusEl.textContent = "Change timeline copied.";
+        });
+
+        document.getElementById("copySustainmentBtn").addEventListener("click", async () => {
+          if (!ensurePackageExists()) return;
+          await copyText(state.currentPackage.sustainmentChecklist.join("\n"));
+          generationStatusEl.textContent = "Sustainment checklist copied.";
+        });
+
+        document.getElementById("exportPdfBtn").addEventListener("click", () => {
+          if (!ensurePackageExists()) return;
+          setActiveTab("package");
+          window.print();
+        });
+
+        document.getElementById("exportCsvBtn").addEventListener("click", () => {
+          if (!ensurePackageExists()) return;
+          exportPackageCsv(state.currentPackage);
+          generationStatusEl.textContent = "CSV exported.";
+        });
+
+      }
+
+      function setActiveTab(key) {
+        tabs.forEach((tab) => {
+          const isActive = tab.dataset.tab === key;
+          tab.classList.toggle("active", isActive);
+          tab.setAttribute("aria-selected", String(isActive));
+        });
+
+        Object.entries(panels).forEach(([panelKey, panel]) => {
+          panel.classList.toggle("active", panelKey === key);
+        });
+      }
+
+      function startGenerationLoader() {
+        if (!generationLoaderEl || !loaderProgressFillEl) return;
+        loaderProgressFillEl.classList.remove("animate");
+        void loaderProgressFillEl.offsetWidth;
+        loaderProgressFillEl.classList.add("animate");
+        generationLoaderEl.classList.add("active");
+        generationLoaderEl.setAttribute("aria-hidden", "false");
+        document.body.classList.add("is-loading-package");
+      }
+
+      function stopGenerationLoader() {
+        if (!generationLoaderEl || !loaderProgressFillEl) return;
+        generationLoaderEl.classList.remove("active");
+        generationLoaderEl.setAttribute("aria-hidden", "true");
+        loaderProgressFillEl.classList.remove("animate");
+        document.body.classList.remove("is-loading-package");
+      }
+
+      function validateField(field) {
+        const value = normalize(field.value);
+        const errorEl = document.getElementById(`error-${field.id}`);
+        const isValid = Boolean(value);
+        field.classList.toggle("field-invalid", !isValid);
+        if (errorEl) {
+          errorEl.textContent = isValid ? "" : `${field.dataset.requiredLabel || "This field"} is required.`;
+        }
+        return isValid;
+      }
+
+      function validateRequiredFields() {
+        let firstInvalidField = null;
+        const isValid = requiredFields.every((field) => {
+          const valid = validateField(field);
+          if (!valid && !firstInvalidField) {
+            firstInvalidField = field;
+          }
+          return valid;
+        });
+        return { isValid, firstInvalidField };
+      }
+
+      function getIntakeData() {
+        return {
+          industry: normalize(document.getElementById("industry").value),
+          organizationSize: normalize(document.getElementById("organizationSize").value),
+          changeType: normalize(document.getElementById("changeType").value),
+          affectedAreas: normalize(document.getElementById("affectedAreas").value),
+          executiveSponsor: normalize(document.getElementById("executiveSponsor").value),
+          changeLead: normalize(document.getElementById("changeLead").value),
+          stakeholders: normalize(document.getElementById("stakeholders").value),
+          resistance: normalize(document.getElementById("resistance").value),
+          trainingNeeds: normalize(document.getElementById("trainingNeeds").value),
+          communicationNeeds: normalize(document.getElementById("communicationNeeds").value),
+          targetDate: normalize(document.getElementById("targetDate").value),
+          cadence: normalize(document.getElementById("cadence").value) || "Phased",
+          risks: normalize(document.getElementById("risks").value),
+          successMeasures: normalize(document.getElementById("successMeasures").value),
+          changeScope: getSelectedScope()
+        };
+      }
+
+      function getSelectedScope() {
+        return document.querySelector('input[name="changeScope"]:checked')?.value || "Coordinated";
+      }
+
+      function updateScopeRecommendation() {
+        const intake = getIntakeData();
+        const recommendation = getRecommendedScope(intake);
+        const selected = getSelectedScope();
+        scopeRecommendationEl.textContent = `Recommended: ${recommendation.scope}. ${recommendation.reason}`;
+        scopeRecommendationEl.classList.toggle("is-warning", selected !== recommendation.scope);
+      }
+
+      function getRecommendedScope(intake) {
+        let score = 0;
+        const stakeholderCount = parseList(intake.stakeholders).length;
+        const areaCount = parseList(intake.affectedAreas).length;
+
+        if (/Enterprise|Large/.test(intake.organizationSize)) score += 2;
+        if (/Technology rollout|Portfolio transformation|Organizational structure change|Policy or compliance update/.test(intake.changeType)) score += 2;
+        if (areaCount >= 4) score += 2;
+        else if (areaCount >= 2) score += 1;
+        if (stakeholderCount >= 5) score += 2;
+        else if (stakeholderCount >= 3) score += 1;
+        if (intake.resistance.length >= 90 || intake.risks.length >= 90) score += 1;
+
+        if (score >= 6) {
+          return {
+            scope: "Enterprise",
+            reason: "The intake suggests high cross-functional reach, broad stakeholder impact, and a need for heavier governance and reinforcement."
+          };
+        }
+
+        if (score >= 3) {
+          return {
+            scope: "Coordinated",
+            reason: "The intake points to multi-team coordination, shared communications, and visible readiness management."
+          };
+        }
+
+        return {
+          scope: "Targeted",
+          reason: "The intake appears focused on a contained audience with lighter adoption and dependency management needs."
+        };
+      }
+
+      function buildFollowUpQuestions(intake) {
+        const followups = [];
+        if (!intake.industry) followups.push("Clarify the operating environment so the tone of the package matches the organization.");
+        if (!intake.organizationSize) followups.push("Add organization size to calibrate scope, governance, and support expectations.");
+        if (!intake.changeType) followups.push("Specify the type of change so stakeholder impact and communications can be tailored.");
+        if (parseList(intake.affectedAreas).length < 2) followups.push("List the major functions or departments affected so the impact analysis is more credible.");
+        if (parseList(intake.stakeholders).length < 3) followups.push("Identify at least three stakeholder groups, including leaders, managers, and end users.");
+        if (intake.resistance.length < 40) followups.push("Describe likely resistance signals such as workload concerns, change fatigue, or decision-right ambiguity.");
+        if (intake.trainingNeeds.length < 35) followups.push("Add training formats or readiness supports such as job aids, manager briefings, or office hours.");
+        if (intake.communicationNeeds.length < 35) followups.push("Add specific communication expectations such as sponsor announcements, FAQs, or cadence needs.");
+        if (!intake.targetDate) followups.push("Add the target implementation date so the three-phase timeline can be dated.");
+        if (parseList(intake.successMeasures).length < 2) followups.push("Add at least two measurable success outcomes to strengthen sustainment and dashboard reporting.");
+        return followups;
+      }
+
+      function renderFollowUps(followups) {
+        followupListEl.innerHTML = "";
+        if (!followups.length) {
+          followupQuestionsEl.classList.add("hidden");
+          return;
+        }
+
+        followups.forEach((item) => {
+          const li = document.createElement("li");
+          li.textContent = item;
+          followupListEl.appendChild(li);
+        });
+        followupQuestionsEl.classList.remove("hidden");
+      }
+
+      function loadSampleCase() {
+        document.getElementById("industry").value = SAMPLE_CASE.industry;
+        document.getElementById("organizationSize").value = SAMPLE_CASE.organizationSize;
+        document.getElementById("changeType").value = SAMPLE_CASE.changeType;
+        document.getElementById("affectedAreas").value = SAMPLE_CASE.affectedAreas;
+        document.getElementById("executiveSponsor").value = SAMPLE_CASE.executiveSponsor;
+        document.getElementById("changeLead").value = SAMPLE_CASE.changeLead;
+        document.getElementById("stakeholders").value = SAMPLE_CASE.stakeholders;
+        document.getElementById("resistance").value = SAMPLE_CASE.resistance;
+        document.getElementById("trainingNeeds").value = SAMPLE_CASE.trainingNeeds;
+        document.getElementById("communicationNeeds").value = SAMPLE_CASE.communicationNeeds;
+        document.getElementById("targetDate").value = SAMPLE_CASE.targetDate;
+        document.getElementById("cadence").value = SAMPLE_CASE.cadence;
+        document.getElementById("risks").value = SAMPLE_CASE.risks;
+        document.getElementById("successMeasures").value = SAMPLE_CASE.successMeasures;
+        const sampleScope = document.querySelector(`input[name="changeScope"][value="${SAMPLE_CASE.changeScope}"]`);
+        if (sampleScope) sampleScope.checked = true;
+        requiredFields.forEach((field) => validateField(field));
+        renderFollowUps(buildFollowUpQuestions(getIntakeData()));
+        updateScopeRecommendation();
+        touchSession(true);
+        persistSessionState();
+      }
+
+      function buildChangePackage(intake) {
+        const stakeholders = parseList(intake.stakeholders);
+        const affectedAreas = parseList(intake.affectedAreas);
+        const resistanceItems = parseList(intake.resistance);
+        const trainingItems = parseList(intake.trainingNeeds);
+        const communicationItems = parseList(intake.communicationNeeds);
+        const riskItems = parseList(intake.risks);
+        const successMeasures = parseList(intake.successMeasures);
+        const targetDate = parseDate(intake.targetDate) || addDays(new Date(), 60);
+        const timeline = buildTimeline(intake.changeScope, targetDate, intake.cadence);
+        const phaseCards = buildPhaseCards(intake, timeline, stakeholders, communicationItems, trainingItems);
+        const impactRows = buildImpactRows(intake, stakeholders, affectedAreas, trainingItems, communicationItems);
+        const communicationRows = buildCommunicationRows(intake, stakeholders, timeline, communicationItems);
+        const readiness = buildReadinessData(intake, stakeholders, trainingItems, communicationItems, riskItems, successMeasures, timeline);
+        const stakeholderStatuses = buildStakeholderStatuses(intake, stakeholders, timeline);
+        const trainingProgress = buildTrainingProgress(intake, stakeholders, trainingItems);
+        const milestones = buildCommunicationMilestones(intake, timeline, communicationItems);
+        const mitigations = buildRiskMitigations(riskItems, resistanceItems);
+        const sustainmentChecklist = buildSustainmentChecklist(intake, successMeasures);
+
+        const summaryText = buildSummaryText(intake, stakeholders, affectedAreas, successMeasures, timeline);
+        const resistanceText = buildResistanceText(intake, resistanceItems, riskItems);
+        const sponsorshipText = buildSponsorshipText(intake, timeline);
+        const trainingText = buildTrainingText(intake, trainingItems, stakeholders, timeline);
+        const nextStepsText = buildNextStepsText(intake, timeline, milestones);
+
+        return {
+          id: createId(),
+          createdAt: new Date().toISOString(),
+          title: `${capitalizeWords(intake.changeType || "Change initiative")} Change Package`,
+          intake,
+          timeline,
+          phaseCards,
+          impactRows,
+          communicationRows,
+          readiness,
+          stakeholderStatuses,
+          trainingProgress,
+          milestones,
+          mitigations,
+          sustainmentChecklist,
+          summaryText,
+          resistanceText,
+          sponsorshipText,
+          trainingText,
+          nextStepsText
+        };
+      }
+
+      function buildTimeline(scope, targetDate, cadence) {
+        const config = {
+          Targeted: { prepLead: 28, manageStartOffset: 7, manageEndOffset: 21, sustainEndOffset: 49 },
+          Coordinated: { prepLead: 42, manageStartOffset: 14, manageEndOffset: 35, sustainEndOffset: 70 },
+          Enterprise: { prepLead: 56, manageStartOffset: 21, manageEndOffset: 49, sustainEndOffset: 91 }
+        }[scope] || { prepLead: 42, manageStartOffset: 14, manageEndOffset: 35, sustainEndOffset: 70 };
+
+        const prepareStart = addDays(targetDate, -config.prepLead);
+        const prepareEnd = addDays(targetDate, -config.manageStartOffset - 1);
+        const manageStart = addDays(targetDate, -config.manageStartOffset);
+        const manageEnd = addDays(targetDate, config.manageEndOffset);
+        const sustainStart = addDays(manageEnd, 1);
+        const sustainEnd = addDays(targetDate, config.sustainEndOffset);
+
+        return [
+          {
+            title: "Preparing for Change",
+            start: prepareStart,
+            end: prepareEnd,
+            detail: `${cadence} planning, sponsor alignment, impact validation, and readiness design`,
+            status: getPhaseStatus(prepareStart, prepareEnd)
+          },
+          {
+            title: "Managing Change",
+            start: manageStart,
+            end: manageEnd,
+            detail: `Communication rollout, manager engagement, training delivery, launch support, and stabilization`,
+            status: getPhaseStatus(manageStart, manageEnd)
+          },
+          {
+            title: "Sustaining Change",
+            start: sustainStart,
+            end: sustainEnd,
+            detail: `Reinforcement, benefit tracking, adoption checkpoints, and transition to business ownership`,
+            status: getPhaseStatus(sustainStart, sustainEnd)
+          }
+        ];
+      }
+
+      function buildPhaseCards(intake, timeline, stakeholders, communicationItems, trainingItems) {
+        const stakeholderLabel = stakeholders.length ? stakeholders.slice(0, 3).join(", ") : "impacted teams";
+        return [
+          {
+            title: "Preparing for Change",
+            window: formatWindow(timeline[0].start, timeline[0].end),
+            status: timeline[0].status,
+            items: [
+              `Confirm sponsor narrative and decision rights with ${intake.executiveSponsor || "the executive sponsor"}.`,
+              `Validate impacts across ${parseList(intake.affectedAreas).length || 1} affected areas and confirm who is in scope.`,
+              `Baseline readiness, risks, and stakeholder concerns for ${stakeholderLabel}.`
+            ]
+          },
+          {
+            title: "Managing Change",
+            window: formatWindow(timeline[1].start, timeline[1].end),
+            status: timeline[1].status,
+            items: [
+              `${communicationItems[0] || "Launch sponsor messaging"} and move managers into active reinforcement.`,
+              `${trainingItems[0] || "Deliver role-based enablement"} with visible adoption support and escalation paths.`,
+              `Run launch, hypercare, and issue triage through the implementation window ending ${formatDate(timeline[1].end)}.`
+            ]
+          },
+          {
+            title: "Sustaining Change",
+            window: formatWindow(timeline[2].start, timeline[2].end),
+            status: timeline[2].status,
+            items: [
+              `Track adoption, benefit realization, and success measures after implementation.`,
+              `Close high-priority issues, reinforce managers, and update operating documentation.`,
+              `Transition ownership from the change team to business operations with a structured checkpoint cadence.`
+            ]
+          }
+        ];
+      }
+
+      function buildImpactRows(intake, stakeholders, affectedAreas, trainingItems, communicationItems) {
+        const sourceGroups = stakeholders.length ? stakeholders : affectedAreas;
+        const rows = sourceGroups.slice(0, 6).map((group, index) => {
+          const impactLevel = getImpactLevel(group, index);
+          return {
+            group,
+            impactLevel,
+            changeRequired: getChangeRequiredText(intake.changeType, group),
+            supportNeeded: getSupportNeededText(group, trainingItems, communicationItems)
+          };
+        });
+
+        if (rows.length) return rows;
+
+        return [
+          {
+            group: "Impacted stakeholders",
+            impactLevel: "Medium",
+            changeRequired: getChangeRequiredText(intake.changeType, "Impacted stakeholders"),
+            supportNeeded: getSupportNeededText("Impacted stakeholders", trainingItems, communicationItems)
+          }
+        ];
+      }
+
+      function buildCommunicationRows(intake, stakeholders, timeline, communicationItems) {
+        const managerAudience = stakeholders.find((item) => /manager|director|chair|lead/i.test(item)) || "Managers and supervisors";
+        const endUserAudience = stakeholders.find((item) => /staff|faculty|student|advisor|end user/i.test(item)) || "Impacted end users";
+
+        return [
+          {
+            audience: intake.executiveSponsor || "Executive sponsor",
+            focus: `Why the ${intake.changeType.toLowerCase()} matters now, expected outcomes, and leadership commitment`,
+            channel: `Sponsor note and leadership briefing by ${formatDate(addDays(timeline[0].start, 7))}`,
+            owner: intake.executiveSponsor || "Executive sponsor"
+          },
+          {
+            audience: managerAudience,
+            focus: "Expected behavior changes, local impacts, escalation path, and reinforcement expectations",
+            channel: `Manager toolkit and briefing during ${formatWindow(timeline[0].end, timeline[1].start)}`,
+            owner: intake.changeLead || "Change lead"
+          },
+          {
+            audience: endUserAudience,
+            focus: communicationItems[0] || "What is changing, when it changes, and where support is available",
+            channel: `Email, FAQ, and live briefing beginning ${formatDate(addDays(timeline[1].start, 3))}`,
+            owner: intake.changeLead || "Change lead"
+          },
+          {
+            audience: "Supporting functions and governance partners",
+            focus: "Dependency timing, risk visibility, readiness decisions, and post-launch stabilization",
+            channel: `Weekly checkpoint through ${formatDate(timeline[2].end)}`,
+            owner: `${intake.changeLead || "Change lead"} with PMO support`
+          }
+        ];
+      }
+
+      function buildReadinessData(intake, stakeholders, trainingItems, communicationItems, riskItems, successMeasures, timeline) {
+        const sponsorScore = intake.executiveSponsor ? 88 : 35;
+        const stakeholderScore = Math.min(95, 36 + stakeholders.length * 11);
+        const trainingScore = trainingItems.length ? Math.min(92, 34 + trainingItems.length * 14) : 22;
+        const communicationScore = communicationItems.length ? Math.min(94, 38 + communicationItems.length * 12) : 24;
+        const riskScore = riskItems.length ? Math.max(52, 86 - riskItems.length * 6) : 84;
+        const sustainmentScore = successMeasures.length ? Math.min(92, 42 + successMeasures.length * 13) : 28;
+        const overall = Math.round((sponsorScore + stakeholderScore + trainingScore + communicationScore + riskScore + sustainmentScore) / 6);
+
+        return {
+          overall,
+          sponsorScore,
+          stakeholderScore,
+          trainingScore,
+          communicationScore,
+          riskScore,
+          sustainmentScore,
+          communicationMilestoneCount: 4,
+          openRiskCount: riskItems.length || Math.max(2, parseList(intake.resistance).length),
+          currentPhase: timeline.find((item) => item.status === "In Progress")?.title || timeline.find((item) => item.status === "Upcoming")?.title || timeline[2].title
+        };
+      }
+
+      function buildStakeholderStatuses(intake, stakeholders, timeline) {
+        const groups = stakeholders.length ? stakeholders.slice(0, 6) : ["Impacted stakeholders"];
+        return groups.map((group, index) => {
+          let status = "Needs briefing";
+          let touchpoint = "Targeted briefing and Q&A";
+          if (/executive|cabinet|leadership|provost|vp/i.test(group)) {
+            status = "Aligned";
+            touchpoint = "Sponsor checkpoint";
+          } else if (/manager|director|chair|supervisor|lead/i.test(group)) {
+            status = "In briefing cycle";
+            touchpoint = `Manager enablement by ${formatDate(addDays(timeline[1].start, -3))}`;
+          } else if (/student|faculty|staff|advisor|end user/i.test(group)) {
+            status = "Training pending";
+            touchpoint = `Role-based training beginning ${formatDate(addDays(timeline[1].start, 5))}`;
+          }
+
+          return {
+            group,
+            status,
+            touchpoint,
+            owner: index === 0 ? intake.executiveSponsor || "Executive sponsor" : intake.changeLead || "Change lead"
+          };
+        });
+      }
+
+      function buildTrainingProgress(intake, stakeholders, trainingItems) {
+        const managerAudience = stakeholders.find((item) => /manager|director|chair|lead/i.test(item)) || "Managers";
+        const userAudience = stakeholders.find((item) => /staff|faculty|student|advisor|end user/i.test(item)) || "Impacted end users";
+
+        return [
+          {
+            label: "Training design",
+            value: trainingItems.length ? 82 : 30,
+            detail: trainingItems[0] || "Training scope still needs definition."
+          },
+          {
+            label: managerAudience,
+            value: trainingItems.length > 1 ? 68 : 38,
+            detail: "Manager briefings and talking points"
+          },
+          {
+            label: userAudience,
+            value: trainingItems.length ? 61 : 34,
+            detail: "Role-based enablement and office hours"
+          },
+          {
+            label: "Readiness support",
+            value: intake.communicationNeeds ? 74 : 36,
+            detail: "FAQ, job aids, and post-launch support"
+          }
+        ];
+      }
+
+      function buildCommunicationMilestones(intake, timeline, communicationItems) {
+        return [
+          {
+            title: "Sponsor announcement approved",
+            date: formatDate(addDays(timeline[0].start, 7)),
+            meta: `${intake.executiveSponsor || "Executive sponsor"} confirms case for change`
+          },
+          {
+            title: "Manager cascade released",
+            date: formatDate(addDays(timeline[1].start, -5)),
+            meta: "Briefing pack, talking points, and escalation guidance issued"
+          },
+          {
+            title: communicationItems[0] || "End-user launch communications sent",
+            date: formatDate(addDays(timeline[1].start, 3)),
+            meta: "FAQ, training links, and support channels published"
+          },
+          {
+            title: "Sustainment checkpoint",
+            date: formatDate(addDays(timeline[2].start, 21)),
+            meta: "Adoption data, manager feedback, and benefit tracking reviewed"
+          }
+        ];
+      }
+
+      function buildRiskMitigations(riskItems, resistanceItems) {
+        const risks = riskItems.length ? riskItems : resistanceItems;
+        if (!risks.length) {
+          return [
+            {
+              title: "Leadership alignment could drift after launch",
+              meta: "Mitigation: schedule sponsor checkpoints at 30, 60, and 90 days."
+            },
+            {
+              title: "Adoption issues may surface unevenly across teams",
+              meta: "Mitigation: maintain manager office hours and visible issue routing."
+            }
+          ];
+        }
+
+        return risks.slice(0, 5).map((risk) => ({
+          title: capitalizeSentence(risk),
+          meta: `Mitigation: assign an owner, review the signal weekly, and pair communications with manager reinforcement before it affects adoption.`
+        }));
+      }
+
+      function buildSustainmentChecklist(intake, successMeasures) {
+        return [
+          `Confirm ${intake.executiveSponsor || "the sponsor"} continues visible reinforcement through the first 30 days after launch.`,
+          "Review adoption metrics and success measures at 30, 60, and 90 days.",
+          "Update standard operating procedures, training materials, and knowledge articles.",
+          "Track unresolved issues until ownership is transitioned to business operations.",
+          "Recognize managers and early adopters who are reinforcing the new ways of working.",
+          successMeasures.length
+            ? `Validate whether these outcomes are trending positively: ${successMeasures.slice(0, 2).join("; ")}.`
+            : "Validate that the new process, technology, or policy is delivering expected business value."
+        ];
+      }
+
+      function buildSummaryText(intake, stakeholders, affectedAreas, successMeasures, timeline) {
+        const areaSummary = affectedAreas.length ? affectedAreas.join(", ") : "the defined business area";
+        const stakeholderSummary = stakeholders.length ? `${stakeholders.length} core stakeholder groups` : "the identified stakeholder groups";
+        const measuresText = successMeasures.length
+          ? successMeasures.map((item) => `- ${item}`).join("\n")
+          : "- Confirm stakeholder adoption and measurable operational improvement.";
+        const implementationDate = formatDate(intake.targetDate);
+
+        return [
+          `${capitalizeWords(intake.changeType || "Change initiative")} is being positioned as a ${intake.changeScope.toLowerCase()} change effort for a ${intake.organizationSize.toLowerCase()} organization in ${intake.industry}. The work touches ${areaSummary} and is sponsored by ${intake.executiveSponsor} with day-to-day leadership from ${intake.changeLead}.`,
+          "",
+          `The change management objective is to move ${stakeholderSummary} through a structured three-phase approach that builds readiness before implementation, actively manages adoption during rollout, and reinforces sustainment after go-live. The primary implementation target is ${implementationDate}, with active managing-change support running from ${formatDate(timeline[1].start)} through ${formatDate(timeline[1].end)} and preparation beginning ${formatDate(timeline[0].start)}.`,
+          "",
+          "Initial success measures:",
+          measuresText
+        ].join("\n");
+      }
+
+      function buildResistanceText(intake, resistanceItems, riskItems) {
+        const resistanceSummary = resistanceItems.length
+          ? resistanceItems.map((item) => `- ${capitalizeSentence(item)}`).join("\n")
+          : "- Resistance signals have not been fully documented yet; use manager listening loops to surface issues early.";
+
+        const riskSummary = riskItems.length
+          ? riskItems.slice(0, 3).map((item) => `- ${capitalizeSentence(item)}`).join("\n")
+          : "- Monitor local workload, timing conflicts, and unclear ownership during rollout.";
+
+        return [
+          "1. Likely resistance signals",
+          resistanceSummary,
+          "",
+          "2. Response approach",
+          `- Use ${intake.executiveSponsor || "the sponsor"} to reinforce urgency, outcomes, and expectations at visible milestones.`,
+          `- Equip ${intake.changeLead || "the change lead"} and people managers with talking points, FAQs, and issue-routing guidance.`,
+          "- Capture concerns weekly, categorize them by audience, and resolve the highest-friction items before they become adoption blockers.",
+          "",
+          "3. Mitigation watchlist",
+          riskSummary
+        ].join("\n");
+      }
+
+      function buildSponsorshipText(intake, timeline) {
+        return [
+          `${intake.executiveSponsor || "The executive sponsor"} should anchor the change narrative, confirm priorities, and stay visibly engaged across all three phases.`,
+          "",
+          `- Preparing for Change (${formatWindow(timeline[0].start, timeline[0].end)}): confirm case for change, decision rights, and success measures.`,
+          `- Managing Change (${formatWindow(timeline[1].start, timeline[1].end)}): open manager briefings, reinforce the rollout, and escalate issues that threaten adoption.`,
+          `- Sustaining Change (${formatWindow(timeline[2].start, timeline[2].end)}): review metrics, celebrate adoption wins, and hold owners accountable for benefit realization.`,
+          "",
+          `Recommended cadence: weekly sponsor checkpoint with ${intake.changeLead || "the change lead"}, biweekly leadership update, and formal 30/60/90-day sustainment review.`
+        ].join("\n");
+      }
+
+      function buildTrainingText(intake, trainingItems, stakeholders, timeline) {
+        const audiences = stakeholders.length ? stakeholders.slice(0, 3).join(", ") : "impacted users and managers";
+        const trainingSummary = trainingItems.length
+          ? trainingItems.map((item) => `- ${capitalizeSentence(item)}`).join("\n")
+          : "- Define role-based training, job aids, and manager reinforcement before rollout.";
+
+        return [
+          `Training and readiness activities should prepare ${audiences} for new behaviors before the primary rollout window opens on ${formatDate(timeline[1].start)}.`,
+          "",
+          "Recommended plan:",
+          trainingSummary,
+          `- Readiness checkpoint one week before launch: confirm attendance, access, and support coverage.`,
+          `- Readiness checkpoint two weeks after launch: review completion, common questions, and supervisor feedback.`,
+          "",
+          `Use ${intake.changeLead || "the change lead"} to coordinate training logistics and align learning materials with communication milestones.`
+        ].join("\n");
+      }
+
+      function buildNextStepsText(intake, timeline, milestones) {
+        const nextWeek = formatDate(addDays(new Date(), 7));
+        return [
+          `1. Finalize sponsor messaging and confirm success measures by ${nextWeek}.`,
+          `2. Validate stakeholder impacts and local readiness assumptions before ${formatDate(timeline[0].end)}.`,
+          `3. Publish the manager cascade and communication calendar by ${milestones[1].date}.`,
+          `4. Lock training delivery, job aids, and support channels before ${formatDate(timeline[1].start)}.`,
+          `5. Track launch issues daily through ${formatDate(timeline[1].end)} and escalate unresolved items quickly.`,
+          `6. Run a sustainment review with ${intake.executiveSponsor || "the sponsor"} during the first month after launch.`
+        ].join("\n");
+      }
+
+      function renderChangePackage(changePackage) {
+        packageMetaEl.textContent = `${changePackage.title} | ${changePackage.intake.changeScope} scope | Generated ${formatDateTime(changePackage.createdAt)} | Target implementation ${formatDate(changePackage.intake.targetDate)} | Managing-change window ${formatDate(changePackage.timeline[1].start)} to ${formatDate(changePackage.timeline[1].end)}`;
+        renderPackagePdfHeader(changePackage);
+        renderPackagePdfToc();
+        executiveSummaryEl.textContent = changePackage.summaryText;
+        resistanceApproachEl.textContent = changePackage.resistanceText;
+        sponsorshipPlanEl.textContent = changePackage.sponsorshipText;
+        trainingPlanEl.textContent = changePackage.trainingText;
+        nextStepsEl.textContent = changePackage.nextStepsText;
+        renderPhaseCards(changePackage.phaseCards);
+        renderImpactRows(changePackage.impactRows);
+        renderCommunicationRows(changePackage.communicationRows);
+        renderTimeline(changePackage.timeline);
+        renderSustainmentChecklist(changePackage.sustainmentChecklist);
+      }
+
+      function renderDashboard(changePackage) {
+        dashboardMetaEl.textContent = `Readiness view for ${changePackage.intake.changeType.toLowerCase()} | Current phase: ${changePackage.readiness.currentPhase} | Last generated ${formatDateTime(changePackage.createdAt)}`;
+        renderDashboardMetrics(changePackage.readiness);
+        renderReadinessIndicators(changePackage.readiness);
+        renderStakeholderStatuses(changePackage.stakeholderStatuses);
+        renderTrainingProgress(changePackage.trainingProgress);
+        renderCommunicationMilestones(changePackage.milestones);
+        renderDashboardRisks(changePackage.mitigations);
+      }
+
+      function renderPhaseCards(phaseCards) {
+        phaseGridEl.innerHTML = "";
+        phaseCards.forEach((phase) => {
+          const card = document.createElement("div");
+          card.className = "phase-card";
+
+          const title = document.createElement("h4");
+          title.textContent = phase.title;
+
+          const windowEl = document.createElement("span");
+          windowEl.className = "phase-window";
+          windowEl.textContent = phase.window;
+
+          const status = document.createElement("span");
+          status.className = `phase-status ${getPhaseStatusClass(phase.status)}`;
+          status.textContent = phase.status;
+
+          const list = document.createElement("ul");
+          list.className = "phase-list";
+          phase.items.forEach((item) => {
+            const li = document.createElement("li");
+            li.textContent = item;
+            list.appendChild(li);
+          });
+
+          card.appendChild(title);
+          card.appendChild(windowEl);
+          card.appendChild(status);
+          card.appendChild(list);
+          phaseGridEl.appendChild(card);
+        });
+      }
+
+      function renderImpactRows(rows) {
+        impactTableBodyEl.innerHTML = "";
+        rows.forEach((row) => {
+          const tr = document.createElement("tr");
+          [row.group, row.impactLevel, row.changeRequired, row.supportNeeded].forEach((cellValue) => {
+            const td = document.createElement("td");
+            td.textContent = cellValue;
+            tr.appendChild(td);
+          });
+          impactTableBodyEl.appendChild(tr);
+        });
+      }
+
+      function renderCommunicationRows(rows) {
+        communicationTableBodyEl.innerHTML = "";
+        rows.forEach((row) => {
+          const tr = document.createElement("tr");
+          [row.audience, row.focus, row.channel, row.owner].forEach((cellValue) => {
+            const td = document.createElement("td");
+            td.textContent = cellValue;
+            tr.appendChild(td);
+          });
+          communicationTableBodyEl.appendChild(tr);
+        });
+      }
+
+      function renderTimeline(timeline) {
+        timelineRailEl.innerHTML = "";
+        timeline.forEach((item) => {
+          const li = document.createElement("li");
+          li.className = "timeline-node";
+
+          const title = document.createElement("span");
+          title.className = "timeline-title";
+          title.textContent = item.title;
+
+          const detail = document.createElement("span");
+          detail.className = "timeline-detail";
+          detail.textContent = item.detail;
+
+          const status = document.createElement("span");
+          status.className = `phase-status ${getPhaseStatusClass(item.status)}`;
+          status.textContent = item.status;
+
+          const date = document.createElement("span");
+          date.className = "timeline-date";
+          date.textContent = formatWindow(item.start, item.end);
+
+          li.appendChild(title);
+          li.appendChild(detail);
+          li.appendChild(status);
+          li.appendChild(date);
+          timelineRailEl.appendChild(li);
+        });
+      }
+
+      function renderSustainmentChecklist(items) {
+        sustainmentChecklistEl.innerHTML = "";
+        items.forEach((item) => {
+          const li = document.createElement("li");
+          li.textContent = item;
+          sustainmentChecklistEl.appendChild(li);
+        });
+      }
+
+      function renderDashboardMetrics(readiness) {
+        dashboardMetricsEl.innerHTML = "";
+        const metrics = [
+          {
+            label: "Overall readiness",
+            value: `${readiness.overall}%`,
+            meta: `${readiness.currentPhase} is the current phase`
+          },
+          {
+            label: "Sponsor engagement",
+            value: `${readiness.sponsorScore}%`,
+            meta: "Visible sponsor cadence and decision support"
+          },
+          {
+            label: "Training progress",
+            value: `${readiness.trainingScore}%`,
+            meta: "Training design and rollout support"
+          },
+          {
+            label: "Communication milestones",
+            value: String(readiness.communicationMilestoneCount),
+            meta: "Key communications in the current package"
+          },
+          {
+            label: "Open risks",
+            value: String(readiness.openRiskCount),
+            meta: "Items requiring monitoring or mitigation"
+          }
+        ];
+
+        metrics.forEach((metric) => {
+          const card = document.createElement("div");
+          card.className = "dashboard-metric";
+          card.innerHTML = `
+            <p class="dashboard-metric-label">${metric.label}</p>
+            <p class="dashboard-metric-value">${metric.value}</p>
+            <p class="dashboard-metric-meta">${metric.meta}</p>
+          `;
+          dashboardMetricsEl.appendChild(card);
+        });
+      }
+
+      function renderReadinessIndicators(readiness) {
+        const indicators = [
+          { label: "Sponsor alignment", value: readiness.sponsorScore },
+          { label: "Stakeholder readiness", value: readiness.stakeholderScore },
+          { label: "Communications", value: readiness.communicationScore },
+          { label: "Training", value: readiness.trainingScore },
+          { label: "Risk containment", value: readiness.riskScore },
+          { label: "Sustainment design", value: readiness.sustainmentScore }
+        ];
+
+        readinessIndicatorsEl.innerHTML = "";
+        indicators.forEach((indicator) => {
+          const row = document.createElement("div");
+          row.className = "progress-row";
+          row.innerHTML = `
+            <span class="progress-label">${indicator.label}</span>
+            <span class="progress-track"><span class="progress-fill" style="width: ${indicator.value}%"></span></span>
+            <span class="progress-value">${indicator.value}%</span>
+          `;
+          readinessIndicatorsEl.appendChild(row);
+        });
+      }
+
+      function renderStakeholderStatuses(rows) {
+        stakeholderStatusBodyEl.innerHTML = "";
+        rows.forEach((row) => {
+          const tr = document.createElement("tr");
+          [row.group, row.status, row.touchpoint, row.owner].forEach((cellValue) => {
+            const td = document.createElement("td");
+            td.textContent = cellValue;
+            tr.appendChild(td);
+          });
+          stakeholderStatusBodyEl.appendChild(tr);
+        });
+      }
+
+      function renderTrainingProgress(rows) {
+        trainingProgressEl.innerHTML = "";
+        rows.forEach((row) => {
+          const wrapper = document.createElement("div");
+          wrapper.className = "progress-row";
+          wrapper.innerHTML = `
+            <span class="progress-label">${row.label}</span>
+            <span class="progress-track"><span class="progress-fill" style="width: ${row.value}%"></span></span>
+            <span class="progress-value">${row.value}%</span>
+          `;
+          trainingProgressEl.appendChild(wrapper);
+        });
+      }
+
+      function renderCommunicationMilestones(items) {
+        communicationMilestonesEl.innerHTML = "";
+        items.forEach((item) => {
+          const li = document.createElement("li");
+          li.innerHTML = `<span class="milestone-title">${item.title}</span><span class="milestone-meta">${item.date} | ${item.meta}</span>`;
+          communicationMilestonesEl.appendChild(li);
+        });
+      }
+
+      function renderDashboardRisks(items) {
+        dashboardRisksEl.innerHTML = "";
+        items.forEach((item) => {
+          const li = document.createElement("li");
+          li.innerHTML = `<span class="risk-title">${item.title}</span><span class="risk-meta">${item.meta}</span>`;
+          dashboardRisksEl.appendChild(li);
+        });
+      }
+
+      function renderFeedbackEntries() {
+        feedbackListEl.innerHTML = "";
+        if (!state.feedbackEntries.length) {
+          feedbackEmptyEl.hidden = false;
+          return;
+        }
+
+        feedbackEmptyEl.hidden = true;
+        state.feedbackEntries
+          .slice()
+          .sort((a, b) => new Date(b.receivedAt) - new Date(a.receivedAt))
+          .forEach((entry) => {
+            const card = document.createElement("article");
+            card.className = "feedback-card";
+            card.innerHTML = `
+              <div class="feedback-card-meta">
+                <span class="feedback-source">${escapeHtml(entry.source)}${entry.role ? ` | ${escapeHtml(entry.role)}` : ""}</span>
+                <p class="feedback-date">${formatDate(entry.receivedAt)}</p>
+              </div>
+              <p class="feedback-comment">${escapeHtml(entry.comment)}</p>
+            `;
+            feedbackListEl.appendChild(card);
+          });
+      }
+
+      function renderEmptyPackage() {
+        if (state.currentPackage) return;
+        packageMetaEl.textContent = "Generate a change package from Intake to populate this section.";
+      }
+
+      function renderEmptyDashboard() {
+        if (state.currentPackage) return;
+        dashboardMetaEl.textContent = "Generate a package to view readiness indicators, milestone timing, and stakeholder status.";
+      }
+
+      function resetPackageDisplays() {
+        packageMetaEl.textContent = "Generate a change package from Intake to populate this section.";
+        packagePdfProjectNameEl.textContent = "Change Management Solution Builder";
+        packagePdfProjectSummaryEl.textContent = "Generate a change package to prepare a PDF-ready summary with a table of contents.";
+        packagePdfTocListEl.innerHTML = `
+          <li class="toc-item">
+            <a class="toc-link" href="#package-section-executive">
+              <span class="toc-index">1.</span>
+              <span class="toc-title">Generate a change package to build the table of contents.</span>
+            </a>
+          </li>
+        `;
+        executiveSummaryEl.textContent = "Generate a change package from Intake to view this section.";
+        resistanceApproachEl.textContent = "Generate a change package from Intake to view this section.";
+        sponsorshipPlanEl.textContent = "Generate a change package from Intake to view this section.";
+        trainingPlanEl.textContent = "Generate a change package from Intake to view this section.";
+        nextStepsEl.textContent = "Generate a change package from Intake to view this section.";
+        phaseGridEl.innerHTML = `
+          <div class="phase-card">
+            <h4>Preparing for Change</h4>
+            <span class="phase-window">Window pending</span>
+            <span class="phase-status phase-upcoming">Upcoming</span>
+            <ul class="phase-list">
+              <li>Generate a change package to build the phase plan.</li>
+            </ul>
+          </div>
+          <div class="phase-card">
+            <h4>Managing Change</h4>
+            <span class="phase-window">Window pending</span>
+            <span class="phase-status phase-upcoming">Upcoming</span>
+            <ul class="phase-list">
+              <li>Generate a change package to build the phase plan.</li>
+            </ul>
+          </div>
+          <div class="phase-card">
+            <h4>Sustaining Change</h4>
+            <span class="phase-window">Window pending</span>
+            <span class="phase-status phase-upcoming">Upcoming</span>
+            <ul class="phase-list">
+              <li>Generate a change package to build the phase plan.</li>
+            </ul>
+          </div>
+        `;
+        impactTableBodyEl.innerHTML = '<tr><td colspan="4">Generate a change package from Intake to view the stakeholder impact analysis.</td></tr>';
+        communicationTableBodyEl.innerHTML = '<tr><td colspan="4">Generate a change package from Intake to view the communication plan.</td></tr>';
+        timelineRailEl.innerHTML = `
+          <li class="timeline-node">
+            <span class="timeline-title">Preparing for Change</span>
+            <span class="timeline-detail">Generate a change package to populate the timeline.</span>
+            <span class="timeline-date">TBD</span>
+          </li>
+          <li class="timeline-node">
+            <span class="timeline-title">Managing Change</span>
+            <span class="timeline-detail">Generate a change package to populate the timeline.</span>
+            <span class="timeline-date">TBD</span>
+          </li>
+          <li class="timeline-node">
+            <span class="timeline-title">Sustaining Change</span>
+            <span class="timeline-detail">Generate a change package to populate the timeline.</span>
+            <span class="timeline-date">TBD</span>
+          </li>
+        `;
+        sustainmentChecklistEl.innerHTML = "<li>Generate a change package from Intake to view the sustainment checklist.</li>";
+      }
+
+      function resetDashboardDisplays() {
+        dashboardMetaEl.textContent = "Generate a package to view readiness indicators, milestone timing, and stakeholder status.";
+        dashboardMetricsEl.innerHTML = `
+          <div class="dashboard-metric">
+            <p class="dashboard-metric-label">Overall readiness</p>
+            <p class="dashboard-metric-value">0%</p>
+            <p class="dashboard-metric-meta">No change package generated yet.</p>
+          </div>
+          <div class="dashboard-metric">
+            <p class="dashboard-metric-label">Sponsor engagement</p>
+            <p class="dashboard-metric-value">0%</p>
+            <p class="dashboard-metric-meta">Awaiting generated plan.</p>
+          </div>
+          <div class="dashboard-metric">
+            <p class="dashboard-metric-label">Training progress</p>
+            <p class="dashboard-metric-value">0%</p>
+            <p class="dashboard-metric-meta">Awaiting generated plan.</p>
+          </div>
+          <div class="dashboard-metric">
+            <p class="dashboard-metric-label">Communication milestones</p>
+            <p class="dashboard-metric-value">0</p>
+            <p class="dashboard-metric-meta">Awaiting generated plan.</p>
+          </div>
+          <div class="dashboard-metric">
+            <p class="dashboard-metric-label">Open risks</p>
+            <p class="dashboard-metric-value">0</p>
+            <p class="dashboard-metric-meta">Awaiting generated plan.</p>
+          </div>
+        `;
+        readinessIndicatorsEl.innerHTML = '<p class="empty-state">Generate a package to populate readiness indicators.</p>';
+        stakeholderStatusBodyEl.innerHTML = '<tr><td colspan="4">Generate a package to populate stakeholder engagement status.</td></tr>';
+        trainingProgressEl.innerHTML = '<p class="empty-state">Generate a package to populate training progress.</p>';
+        communicationMilestonesEl.innerHTML = "<li>Generate a package to populate communication milestones.</li>";
+        dashboardRisksEl.innerHTML = "<li>Generate a package to populate key risks and mitigation items.</li>";
+      }
+
+      function renderPackagePdfHeader(changePackage) {
+        const projectName = changePackage.intake.changeType
+          ? `${capitalizeWords(changePackage.intake.changeType)} Change Package`
+          : "Change Management Solution Builder";
+        const targetDate = formatDate(changePackage.intake.targetDate);
+        const areas = parseList(changePackage.intake.affectedAreas);
+        const areaSummary = areas.length ? areas.slice(0, 3).join(", ") : "the identified business areas";
+        packagePdfProjectNameEl.textContent = projectName;
+        packagePdfProjectSummaryEl.textContent = `${projectName} is a ${changePackage.intake.changeScope.toLowerCase()} change effort for ${areaSummary}. This PDF includes the executive summary, three-phase plan, stakeholder analysis, communications, readiness planning, sustainment actions, and next-step recommendations aligned to the target implementation date of ${targetDate}.`;
+      }
+
+      function renderPackagePdfToc() {
+        packagePdfTocListEl.innerHTML = PACKAGE_TOC_SECTIONS.map((section, index) => `
+          <li class="toc-item">
+            <a class="toc-link" href="#${section.id}">
+              <span class="toc-index">${index + 1}.</span>
+              <span class="toc-title">${section.title}</span>
+            </a>
+          </li>
+        `).join("");
+      }
+
+      function ensurePackageExists() {
+        if (state.currentPackage) return true;
+        generationStatusEl.textContent = "Generate a change package before using this action.";
+        return false;
+      }
+
+      function renderImpactTableText(rows) {
+        return [
+          "Stakeholder impact analysis",
+          ...rows.map((row) => `${row.group} | ${row.impactLevel} | ${row.changeRequired} | ${row.supportNeeded}`)
+        ].join("\n");
+      }
+
+      function renderCommunicationTableText(rows) {
+        return [
+          "Communication plan",
+          ...rows.map((row) => `${row.audience} | ${row.focus} | ${row.channel} | ${row.owner}`)
+        ].join("\n");
+      }
+
+      function renderTimelineText(timeline) {
+        return [
+          "Change timeline",
+          ...timeline.map((item) => `${item.title} | ${formatWindow(item.start, item.end)} | ${item.status} | ${item.detail}`)
+        ].join("\n");
+      }
+
+      function exportPackageCsv(changePackage) {
+        const rows = [];
+        rows.push(["Category", "Item", "Detail"]);
+        rows.push(["Meta", "Title", changePackage.title]);
+        rows.push(["Meta", "Generated", formatDateTime(changePackage.createdAt)]);
+        rows.push(["Meta", "Scope", changePackage.intake.changeScope]);
+        rows.push(["Meta", "Target implementation", formatDate(changePackage.intake.targetDate)]);
+        rows.push(["Meta", "Managing-change window", formatWindow(changePackage.timeline[1].start, changePackage.timeline[1].end)]);
+
+        rows.push(["Executive Summary", "Summary", changePackage.summaryText.replace(/\n/g, " ")]);
+
+        changePackage.timeline.forEach((item) => {
+          rows.push(["Timeline", item.title, `${formatWindow(item.start, item.end)} | ${item.status} | ${item.detail}`]);
+        });
+
+        changePackage.impactRows.forEach((row) => {
+          rows.push(["Stakeholder Impact", row.group, `${row.impactLevel} | ${row.changeRequired} | ${row.supportNeeded}`]);
+        });
+
+        changePackage.communicationRows.forEach((row) => {
+          rows.push(["Communication Plan", row.audience, `${row.focus} | ${row.channel} | ${row.owner}`]);
+        });
+
+        [
+          ["Resistance", "Approach", changePackage.resistanceText.replace(/\n/g, " ")],
+          ["Sponsorship", "Plan", changePackage.sponsorshipText.replace(/\n/g, " ")],
+          ["Training", "Plan", changePackage.trainingText.replace(/\n/g, " ")],
+          ["Next Steps", "Recommendations", changePackage.nextStepsText.replace(/\n/g, " ")]
+        ].forEach((row) => rows.push(row));
+
+        changePackage.sustainmentChecklist.forEach((item) => {
+          rows.push(["Sustainment Checklist", "Checklist item", item]);
+        });
+
+        changePackage.mitigations.forEach((item) => {
+          rows.push(["Risk Mitigation", item.title, item.meta]);
+        });
+
+        const csv = rows
+          .map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(","))
+          .join("\n");
+
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "change-package.csv";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      }
+
+      async function copyText(text) {
+        if (!text) return;
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const area = document.createElement("textarea");
+          area.value = text;
+          area.setAttribute("readonly", "");
+          area.style.position = "absolute";
+          area.style.left = "-9999px";
+          document.body.appendChild(area);
+          area.select();
+          document.execCommand("copy");
+          document.body.removeChild(area);
+        }
+      }
+
+      function persistSessionState() {
+        try {
+          const payload = {
+            expiresAt: state.expiresAt,
+            intake: getIntakeData(),
+            currentPackage: state.currentPackage,
+            feedbackEntries: state.feedbackEntries
+          };
+          sessionStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch {
+          retentionStatusEl.textContent = "Session storage is unavailable in this browser.";
+        }
+      }
+
+      function restoreSessionState() {
+        try {
+          const raw = sessionStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const payload = JSON.parse(raw);
+          if (!payload || !payload.expiresAt) return;
+          if (Date.now() >= payload.expiresAt) {
+            sessionStorage.removeItem(STORAGE_KEY);
+            return;
+          }
+
+          state.expiresAt = payload.expiresAt;
+          state.feedbackEntries = Array.isArray(payload.feedbackEntries) ? payload.feedbackEntries : [...DEFAULT_FEEDBACK];
+          populateIntake(payload.intake || {});
+          if (payload.currentPackage) {
+            state.currentPackage = payload.currentPackage;
+            revivePackageDates(state.currentPackage);
+            renderChangePackage(state.currentPackage);
+            renderDashboard(state.currentPackage);
+          }
+          touchSession(false);
+        } catch {
+          sessionStorage.removeItem(STORAGE_KEY);
+        }
+      }
+
+      function populateIntake(intake) {
+        document.getElementById("industry").value = intake.industry || "";
+        document.getElementById("organizationSize").value = intake.organizationSize || "";
+        document.getElementById("changeType").value = intake.changeType || "";
+        document.getElementById("affectedAreas").value = intake.affectedAreas || "";
+        document.getElementById("executiveSponsor").value = intake.executiveSponsor || "";
+        document.getElementById("changeLead").value = intake.changeLead || "";
+        document.getElementById("stakeholders").value = intake.stakeholders || "";
+        document.getElementById("resistance").value = intake.resistance || "";
+        document.getElementById("trainingNeeds").value = intake.trainingNeeds || "";
+        document.getElementById("communicationNeeds").value = intake.communicationNeeds || "";
+        document.getElementById("targetDate").value = intake.targetDate || "";
+        document.getElementById("cadence").value = intake.cadence || "Phased";
+        document.getElementById("risks").value = intake.risks || "";
+        document.getElementById("successMeasures").value = intake.successMeasures || "";
+        const selectedScope = document.querySelector(`input[name="changeScope"][value="${intake.changeScope || "Coordinated"}"]`);
+        if (selectedScope) selectedScope.checked = true;
+        renderFollowUps(buildFollowUpQuestions(getIntakeData()));
+      }
+
+      function revivePackageDates(changePackage) {
+        if (!changePackage.timeline) return;
+        changePackage.timeline = changePackage.timeline.map((item) => ({
+          ...item,
+          start: new Date(item.start),
+          end: new Date(item.end)
+        }));
+        if (Array.isArray(changePackage.phaseCards)) {
+          changePackage.phaseCards = changePackage.phaseCards.map((item, index) => ({
+            ...item,
+            status: changePackage.timeline[index]?.status || item.status
+          }));
+        }
+      }
+
+      function touchSession(reset = true) {
+        if (reset || !state.expiresAt) {
+          state.expiresAt = Date.now() + RETENTION_MS;
+        }
+        refreshRetentionStatus();
+      }
+
+      function refreshRetentionStatus() {
+        window.clearTimeout(state.cleanupTimer);
+        if (!state.expiresAt) {
+          retentionStatusEl.textContent = "";
+          return;
+        }
+        if (Date.now() >= state.expiresAt) {
+          clearSessionState("Session data expired and has been deleted.");
+          return;
+        }
+        retentionStatusEl.textContent = `Session data auto-deletes at ${formatDateTime(state.expiresAt)}. Export before expiration.`;
+        state.cleanupTimer = window.setTimeout(() => {
+          clearSessionState("Session data expired and has been deleted.");
+        }, Math.max(0, state.expiresAt - Date.now()));
+      }
+
+      function clearSessionState(message) {
+        stopGenerationLoader();
+        state.currentPackage = null;
+        state.expiresAt = null;
+        state.feedbackEntries = [...DEFAULT_FEEDBACK];
+        state.isGenerating = false;
+        generatePackageBtnEl.disabled = false;
+        intakeForm.reset();
+        const defaultScope = document.querySelector('input[name="changeScope"][value="Coordinated"]');
+        if (defaultScope) defaultScope.checked = true;
+        followupQuestionsEl.classList.add("hidden");
+        followupListEl.innerHTML = "";
+        intakeHelperStatusEl.textContent = "";
+        generationStatusEl.textContent = message;
+        renderFeedbackEntries();
+        updateScopeRecommendation();
+        resetPackageDisplays();
+        resetDashboardDisplays();
+        sessionStorage.removeItem(STORAGE_KEY);
+        retentionStatusEl.textContent = message;
+      }
+
+      function getPhaseStatus(start, end) {
+        const now = startOfDay(new Date());
+        if (now > startOfDay(end)) return "Complete";
+        if (now >= startOfDay(start) && now <= startOfDay(end)) return "In Progress";
+        return "Upcoming";
+      }
+
+      function getPhaseStatusClass(status) {
+        if (status === "Complete") return "phase-complete";
+        if (status === "In Progress") return "phase-progress";
+        return "phase-upcoming";
+      }
+
+      function getImpactLevel(group, index) {
+        if (/student|faculty|staff|advisor|manager|director|leadership|executive/i.test(group)) return "High";
+        if (index < 3) return "Medium";
+        return "Targeted";
+      }
+
+      function getChangeRequiredText(changeType, group) {
+        if (/Technology rollout/i.test(changeType)) {
+          return `Adopt new technology-enabled workflows and support procedures in ${group}.`;
+        }
+        if (/Process redesign/i.test(changeType)) {
+          return `Shift to revised approvals, handoffs, and operating expectations for ${group}.`;
+        }
+        if (/Policy or compliance/i.test(changeType)) {
+          return `Apply updated controls, decision rules, and documentation requirements in ${group}.`;
+        }
+        if (/Organizational structure/i.test(changeType)) {
+          return `Adjust roles, escalation paths, and accountability expectations affecting ${group}.`;
+        }
+        if (/Service model/i.test(changeType)) {
+          return `Change intake, service responsibilities, and stakeholder touchpoints for ${group}.`;
+        }
+        return `Coordinate shared behaviors, sequencing, and expectations impacting ${group}.`;
+      }
+
+      function getSupportNeededText(group, trainingItems, communicationItems) {
+        if (/executive|leadership|cabinet|provost|vp/i.test(group)) {
+          return "Decision brief, sponsor talking points, and milestone reporting.";
+        }
+        if (/manager|director|chair|supervisor|lead/i.test(group)) {
+          return "Manager cascade briefings, local impact talking points, and escalation guidance.";
+        }
+        if (/student|faculty|staff|advisor|end user/i.test(group)) {
+          return `${trainingItems[0] || "Role-based training"}, ${communicationItems[0] || "clear launch communications"}, and accessible support channels.`;
+        }
+        return "Targeted briefings, transition support, and issue-routing guidance.";
+      }
+
+      function parseList(value) {
+        return normalize(value)
+          .split(/\n|,|;/)
+          .map((item) => item.trim())
+          .filter(Boolean);
+      }
+
+      function parseDate(value) {
+        const date = new Date(value);
+        return Number.isNaN(date.getTime()) ? null : startOfDay(date);
+      }
+
+      function startOfDay(dateValue) {
+        const date = new Date(dateValue);
+        date.setHours(0, 0, 0, 0);
+        return date;
+      }
+
+      function addDays(baseDate, days) {
+        const date = new Date(baseDate);
+        date.setDate(date.getDate() + days);
+        return startOfDay(date);
+      }
+
+      function formatWindow(start, end) {
+        return `${formatDate(start)} - ${formatDate(end)}`;
+      }
+
+      function formatDate(dateValue) {
+        const date = dateValue instanceof Date ? dateValue : new Date(dateValue);
+        if (Number.isNaN(date.getTime())) return "TBD";
+        return date.toLocaleDateString(undefined, {
+          year: "numeric",
+          month: "short",
+          day: "numeric"
+        });
+      }
+
+      function formatDateISO(dateValue) {
+        const date = dateValue instanceof Date ? dateValue : new Date(dateValue);
+        if (Number.isNaN(date.getTime())) return "";
+        return date.toISOString().slice(0, 10);
+      }
+
+      function formatDateTime(dateValue) {
+        const date = new Date(dateValue);
+        if (Number.isNaN(date.getTime())) return "Unknown time";
+        return date.toLocaleString(undefined, {
+          year: "numeric",
+          month: "short",
+          day: "numeric",
+          hour: "numeric",
+          minute: "2-digit"
+        });
+      }
+
+      function normalize(value) {
+        return String(value || "").trim();
+      }
+
+      function capitalizeWords(text) {
+        return normalize(text)
+          .split(/\s+/)
+          .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+          .join(" ");
+      }
+
+      function capitalizeSentence(text) {
+        const normalized = normalize(text);
+        return normalized ? normalized.charAt(0).toUpperCase() + normalized.slice(1) : "";
+      }
+
+      function createId() {
+        return `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+      }
+
+      function wait(ms) {
+        return new Promise((resolve) => {
+          window.setTimeout(resolve, ms);
+        });
+      }
+
+      function escapeHtml(text) {
+        return String(text)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+    </script>
+  </body>
+</html>
